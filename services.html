@@ -9,55 +9,104 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;700;800;900&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
 <style>
+
   :root{
-    --bg:#F4F6FB; --surface:#FFFFFF; --surface-raised:#ECF0F8; --line:#DBE1EE;
-    --text-hi:#080D3A; --text-mid:#3C4368; --text-low:#6B7294;
-    --accent:#12777D; --accent-ink:#FFFFFF; --accent-pale:#DEF3F3; --warn:#C97A12;
-    --shadow: 0 18px 40px -24px rgba(8,13,58,0.28);
-    --form-bg:#0A1140; --form-ink:#F4F7FF;
+    /* палитра Насти (23.11): глубокий синий #172B45, оранжевый #E5A04B,
+       светло-серый #E8EDF1, молочный #F7F5F0, графит #29333F */
+    --bg:#F7F5F0;
+    --surface:#FFFFFF;
+    --surface-raised:#E8EDF1;
+    --line:#D9DFE5;
+    --text-hi:#172B45;
+    --text-mid:#29333F;
+    --text-low:#66717D;
+    --accent:#172B45;
+    --accent-ink:#FFFFFF;
+    --accent-pale:#E8EDF1;
+    --cta:#E5A04B;
+    --cta-ink:#172B45;
+    --warn:#E5A04B;
+    --shadow: 0 18px 40px -24px rgba(23,43,69,0.30);
+    --form-bg:#172B45;
+    --form-ink:#F7F5F0;
   }
   @media (prefers-color-scheme: dark){
     :root:not([data-theme="light"]){
-      --bg:#050A2E; --surface:#0C1442; --surface-raised:#111B54; --line:rgba(175,233,237,0.16);
-      --text-hi:#F4F7FF; --text-mid:#B9C2E8; --text-low:#7B84B4;
-      --accent:#AFE9ED; --accent-ink:#071033; --accent-pale:rgba(175,233,237,0.12); --warn:#FFC24B;
+      --bg:#0F1D30;
+      --surface:#172B45;
+      --surface-raised:#1E3554;
+      --line:rgba(232,237,241,0.14);
+      --text-hi:#F7F5F0;
+      --text-mid:#C9D1DA;
+      --text-low:#8D99A7;
+      --accent:#E5A04B;
+      --accent-ink:#172B45;
+      --accent-pale:rgba(229,160,75,0.14);
+      --cta:#E5A04B;
+      --cta-ink:#172B45;
+      --warn:#E5A04B;
+      --form-bg:#0B1624;
       --shadow: 0 24px 56px -28px rgba(0,0,0,0.6);
     }
   }
   :root[data-theme="dark"]{
-    --bg:#050A2E; --surface:#0C1442; --surface-raised:#111B54; --line:rgba(175,233,237,0.16);
-    --text-hi:#F4F7FF; --text-mid:#B9C2E8; --text-low:#7B84B4;
-    --accent:#AFE9ED; --accent-ink:#071033; --accent-pale:rgba(175,233,237,0.12); --warn:#FFC24B;
+    --bg:#0F1D30;
+    --surface:#172B45;
+    --surface-raised:#1E3554;
+    --line:rgba(232,237,241,0.14);
+    --text-hi:#F7F5F0;
+    --text-mid:#C9D1DA;
+    --text-low:#8D99A7;
+    --accent:#E5A04B;
+    --accent-ink:#172B45;
+    --accent-pale:rgba(229,160,75,0.14);
+    --cta:#E5A04B;
+    --cta-ink:#172B45;
+    --warn:#E5A04B;
+    --form-bg:#0B1624;
     --shadow: 0 24px 56px -28px rgba(0,0,0,0.6);
   }
 
   *{ box-sizing:border-box; }
   html,body{ margin:0; }
   body{
-    background:var(--bg); color:var(--text-mid);
+    background:var(--bg);
+    color:var(--text-mid);
     font-family:'Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;
-    font-size:16px; line-height:1.6; -webkit-font-smoothing:antialiased;
+    font-size:16px;
+    line-height:1.6;
+    -webkit-font-smoothing:antialiased;
   }
   img{ max-width:100%; }
   a{ color:inherit; }
-  @media (prefers-reduced-motion: reduce){ *{ animation-duration:0.001ms !important; transition-duration:0.001ms !important; } }
+  @media (prefers-reduced-motion: reduce){
+    *{ animation-duration:0.001ms !important; transition-duration:0.001ms !important; }
+  }
 
   .wrap{ max-width:1180px; margin:0 auto; padding-inline:24px; }
-  section{ padding-block:64px; }
+  section{ padding-block:88px; }
   h1,h2,h3{ font-family:'Unbounded',sans-serif; color:var(--text-hi); text-wrap:balance; margin:0; }
   .eyebrow{
-    font-family:'JetBrains Mono',ui-monospace,monospace; font-size:12.5px; letter-spacing:0.14em;
-    text-transform:uppercase; color:var(--accent); margin:0 0 14px; display:flex; align-items:center; gap:10px;
+    font-family:'JetBrains Mono',ui-monospace,monospace;
+    font-size:12.5px; letter-spacing:0.14em; text-transform:uppercase;
+    color:var(--accent); margin:0 0 14px; display:flex; align-items:center; gap:10px;
   }
-  .eyebrow::before{ content:''; width:22px; height:2px; background:var(--accent); display:inline-block; }
+  .eyebrow::before{ content:''; width:22px; height:2px; background:var(--cta); display:inline-block; }
   .lede{ font-size:17.5px; color:var(--text-mid); max-width:62ch; }
+  .num{ font-family:'JetBrains Mono',ui-monospace,monospace; font-variant-numeric:tabular-nums; }
 
-  /* ---------- contact bar + top bar (shared with index.html) ---------- */
-  .contactbar{ background:var(--form-bg); color:var(--form-ink); font-family:'JetBrains Mono',monospace; font-size:12.5px; }
-  .contactbar-inner{ display:flex; align-items:center; justify-content:space-between; gap:16px; padding-block:8px; flex-wrap:wrap; }
+  /* ---------- contact bar ---------- */
+  .contactbar{
+    background:var(--form-bg); color:var(--form-ink);
+    font-family:'JetBrains Mono',monospace; font-size:12.5px;
+  }
+  .contactbar-inner{
+    display:flex; align-items:center; justify-content:space-between; gap:16px;
+    padding-block:8px; flex-wrap:wrap;
+  }
   .contactbar-links{ display:flex; align-items:center; gap:20px; flex-wrap:wrap; }
   .contactbar a{ color:inherit; text-decoration:none; opacity:0.88; display:inline-flex; align-items:center; gap:6px; }
-  .contactbar a:hover{ opacity:1; color:var(--accent); }
+  .contactbar a:hover{ opacity:1; color:var(--cta); }
   .contactbar svg{ width:13px; height:13px; flex-shrink:0; }
   .contactbar-hours{ opacity:0.7; white-space:nowrap; }
   @media (max-width:760px){
@@ -65,10 +114,12 @@
     .contactbar-hours{ display:none; }
   }
 
+  /* ---------- top bar ---------- */
   .topbar{
     position:sticky; top:0; z-index:40;
     background:color-mix(in srgb, var(--bg) 86%, transparent);
-    backdrop-filter:blur(10px); border-bottom:1px solid var(--line);
+    backdrop-filter:blur(10px);
+    border-bottom:1px solid var(--line);
   }
   .topbar-inner{ display:flex; align-items:center; justify-content:space-between; gap:16px; padding-block:14px; }
   .brand{ display:flex; align-items:center; gap:12px; text-decoration:none; }
@@ -96,84 +147,152 @@
     .mark{ width:56px; }
   }
   .btn{
-    font-family:'Inter',sans-serif; font-weight:600; font-size:14.5px; padding:11px 22px; border-radius:999px;
-    border:1px solid transparent; cursor:pointer; text-decoration:none; display:inline-flex; align-items:center; gap:8px;
-    transition:transform .15s ease, box-shadow .15s ease, background .15s ease, border-color .15s ease; white-space:nowrap;
+    font-family:'Inter',sans-serif; font-weight:600; font-size:14.5px;
+    padding:11px 22px; border-radius:999px; border:1px solid transparent;
+    cursor:pointer; text-decoration:none; display:inline-flex; align-items:center; gap:8px;
+    transition:transform .15s ease, box-shadow .15s ease, background .15s ease, border-color .15s ease;
+    white-space:nowrap;
   }
   .btn:active{ transform:scale(0.97); }
-  .btn-solid{ background:var(--accent); color:var(--accent-ink); }
+  .btn-solid{ background:var(--cta); color:var(--cta-ink); }
   .btn-solid:hover{ box-shadow:var(--shadow); }
+  .btn-outline{ background:transparent; color:var(--text-hi); border-color:var(--line); }
+  .btn-outline:hover{ border-color:var(--accent); color:var(--accent); }
+  .btn-ghost{ background:var(--surface-raised); color:var(--text-hi); }
+  .btn-ghost:hover{ background:var(--accent-pale); color:var(--accent); }
 
-  /* ---------- page hero ---------- */
-  .svc-hero{ padding-block:56px 16px; }
-  .back-link{
-    font-family:'JetBrains Mono',monospace; font-size:13px; color:var(--text-low);
-    text-decoration:none; display:inline-flex; align-items:center; gap:8px; margin-bottom:22px;
-  }
-  .back-link:hover{ color:var(--accent); }
-  .svc-hero h1{ font-size:clamp(32px,5vw,52px); font-weight:800; }
-
-  /* ---------- category accordion ---------- */
-  .cat-list{ display:flex; flex-direction:column; gap:14px; }
-  .cat{
-    background:var(--surface); border:1px solid var(--line); border-radius:18px; overflow:hidden;
-  }
-  .cat-head{
-    display:flex; align-items:center; gap:18px; width:100%; padding:22px 24px;
-    background:none; border:none; cursor:pointer; text-align:left; font:inherit; color:inherit;
-  }
-  .cat-icon{
-    width:44px; height:44px; border-radius:12px; flex-shrink:0; background:var(--accent-pale); color:var(--accent);
-    display:flex; align-items:center; justify-content:center;
-  }
-  .cat-icon svg{ width:22px; height:22px; }
-  .cat-title{ flex:1; min-width:0; }
-  .cat-title h3{ font-size:18px; font-weight:700; }
-  .cat-title p{ margin:4px 0 0; font-size:13.5px; color:var(--text-low); }
-  .cat-count{
-    font-family:'JetBrains Mono',monospace; font-size:12px; color:var(--accent);
-    background:var(--accent-pale); border-radius:999px; padding:5px 12px; white-space:nowrap; flex-shrink:0;
-  }
-  .cat-chevron{ width:18px; height:18px; flex-shrink:0; color:var(--text-low); transition:transform .25s ease; }
-  .cat.open .cat-chevron{ transform:rotate(180deg); }
-  .cat-body{
-    max-height:0; overflow:hidden; transition:max-height .35s ease;
-  }
-  .cat-body-inner{ padding:0 24px 24px 86px; }
-  .cat-body-inner .svc-lede{ font-size:14.5px; color:var(--text-mid); margin:0 0 16px; }
-  .svc-items{ display:grid; grid-template-columns:repeat(2,1fr); gap:10px 24px; list-style:none; margin:0; padding:0; }
-  .svc-items li{
-    font-size:14.5px; color:var(--text-mid); display:flex; align-items:flex-start; gap:10px; padding-block:4px;
-  }
-  .svc-items li::before{
-    content:''; width:6px; height:6px; border-radius:50%; background:var(--accent); margin-top:8px; flex-shrink:0;
-  }
-  .cat-tag{
-    display:inline-block; margin-top:16px; font-family:'JetBrains Mono',monospace; font-size:12.5px;
-    color:var(--accent); background:var(--accent-pale); border-radius:999px; padding:6px 14px;
-  }
-  @media (max-width:640px){
-    .svc-items{ grid-template-columns:1fr; }
-    .cat-body-inner{ padding-left:24px; }
-    .cat-count{ display:none; }
+  .stripe{
+    height:9px;
+    background:repeating-linear-gradient(135deg, var(--warn) 0 16px, transparent 16px 32px);
+    opacity:0.55;
   }
 
-  .svc-cta{
-    margin-top:40px; padding:28px; border-radius:18px; background:var(--form-bg); color:var(--form-ink);
-    display:flex; align-items:center; justify-content:space-between; gap:20px; flex-wrap:wrap;
-  }
-  .svc-cta p{ margin:0; font-size:15px; max-width:48ch; }
-  .svc-cta .btn-solid{ flex-shrink:0; }
+  /* ---------- generic section frame ---------- */
+  .section-alt{ background:var(--surface); }
+  .section-head{ max-width:640px; margin-bottom:48px; }
+  .section-head h2{ font-size:clamp(28px,3.6vw,40px); font-weight:800; margin-bottom:14px; }
 
-  /* ---------- footer (shared) ---------- */
-  footer{ padding-block:56px 40px; border-top:1px solid var(--line); margin-top:40px; }
-  .foot-grid{ display:flex; justify-content:space-between; gap:32px; flex-wrap:wrap; }
-  .foot-brand{ max-width:360px; }
-  .foot-brand p{ font-size:13.5px; color:var(--text-low); margin-top:14px; }
-  .foot-contacts{ font-family:'JetBrains Mono',monospace; font-size:14px; display:flex; flex-direction:column; gap:8px; }
-  .foot-contacts a{ text-decoration:none; }
-  .foot-contacts a:hover{ color:var(--accent); }
-  .copyright{ margin-top:40px; padding-top:22px; border-top:1px dashed var(--line); font-size:12.5px; color:var(--text-low); font-family:'JetBrains Mono',monospace; }
+
+  section{ padding-block:72px; }
+  .section-head{ max-width:640px; margin-bottom:36px; }
+  .section-head h2{ font-size:clamp(26px,3.4vw,38px); font-weight:800; }
+
+  /* ---------- шапка-переключатель «Учебный центр / Лаборатория СОУТ / Консалтинг» ---------- */
+  .svc-hero{ padding-block:48px 56px; background:linear-gradient(180deg, var(--surface-raised), var(--bg)); }
+  .back-link{ font-family:'JetBrains Mono',monospace; font-size:13px; color:var(--text-low); text-decoration:none; display:inline-flex; gap:8px; margin-bottom:26px; }
+  .back-link:hover{ color:var(--text-hi); }
+  .switch-grid{ display:grid; grid-template-columns:1.05fr 0.95fr; gap:48px; align-items:center; }
+  .switch-tabs{ display:flex; flex-direction:column; align-items:flex-start; gap:6px; margin-bottom:24px; }
+  .switch-tab{
+    font-family:'Unbounded',sans-serif; font-weight:700; font-size:clamp(22px,2.6vw,32px); line-height:1.2;
+    color:var(--text-low); background:none; border:1.5px solid transparent; border-radius:999px;
+    padding:8px 22px; cursor:pointer; text-align:left; transition:color .2s ease, border-color .2s ease, background .2s ease;
+  }
+  .switch-tab:hover{ color:var(--text-hi); }
+  .switch-tab[aria-selected="true"]{ color:var(--text-hi); border-color:var(--cta); background:color-mix(in srgb, var(--cta) 16%, transparent); }
+  .switch-panel{ padding-left:22px; }
+  .switch-panel[hidden]{ display:none; }
+  .switch-panel p{ margin:0 0 10px; font-size:15.5px; color:var(--text-mid); max-width:56ch; }
+  .switch-panel ul{ margin:0 0 12px; padding-left:18px; font-size:15.5px; color:var(--text-mid); }
+  .switch-panel li{ margin-bottom:4px; }
+  .switch-panel .btn{ margin-top:12px; }
+  .switch-visual{ position:relative; border-radius:22px; background:var(--surface); border:1px solid var(--line); box-shadow:var(--shadow);
+    min-height:420px; display:flex; align-items:center; justify-content:center; overflow:hidden; }
+  .switch-visual > [hidden]{ display:none; }
+  .switch-art{ max-width:78%; max-height:360px; object-fit:contain; }
+  /* слайдер лицензий и фото аудиторий */
+  .slider{ width:100%; height:100%; display:flex; flex-direction:column; align-items:center; padding:22px 22px 16px; }
+  .slides{ position:relative; width:100%; height:380px; }
+  .slide{ position:absolute; inset:0; margin:0; display:flex; align-items:center; justify-content:center; opacity:0; transition:opacity .45s ease; }
+  .slide.is-active{ opacity:1; }
+  .slide img{ max-width:100%; max-height:100%; object-fit:contain; border-radius:10px; box-shadow:0 10px 30px -18px rgba(23,43,69,.5); }
+  .slide figcaption{ position:absolute; bottom:6px; left:50%; transform:translateX(-50%); font-size:12px; background:var(--surface); color:var(--text-mid); padding:3px 10px; border-radius:999px; white-space:nowrap; }
+  .dots{ display:flex; gap:10px; margin-top:14px; }
+  .dot{ width:10px; height:10px; border-radius:50%; border:none; padding:0; background:var(--line); cursor:pointer; }
+  .dot[aria-current="true"]{ background:var(--cta); }
+  @media (max-width:900px){ .switch-grid{ grid-template-columns:1fr; gap:28px; } .switch-visual{ min-height:340px; } .slides{ height:300px; } }
+
+  /* ---------- эксперты ---------- */
+  .experts{ position:relative; background:var(--surface-raised); border-radius:28px; padding:28px 64px; }
+  .experts-track{ display:flex; gap:18px; overflow-x:auto; scroll-snap-type:x mandatory; scrollbar-width:none; }
+  .experts-track::-webkit-scrollbar{ display:none; }
+  .expert{ flex:0 0 calc((100% - 72px)/5); min-width:160px; scroll-snap-align:start; margin:0; }
+  .expert-photo{ aspect-ratio:3/4; border-radius:14px; background:var(--surface); border:1px dashed var(--line);
+    display:flex; align-items:center; justify-content:center; text-align:center; font-size:12.5px; color:var(--text-low); padding:10px; }
+  .expert figcaption{ margin-top:10px; font-size:14px; color:var(--text-hi); font-weight:600; }
+  .expert figcaption span{ display:block; font-weight:400; font-size:12.5px; color:var(--text-low); }
+  .exp-nav{ position:absolute; top:50%; transform:translateY(-50%); width:40px; height:40px; border-radius:50%; border:1px solid var(--line);
+    background:var(--surface); color:var(--text-hi); cursor:pointer; display:flex; align-items:center; justify-content:center; }
+  .exp-nav svg{ width:18px; height:18px; }
+  .exp-prev{ left:14px; } .exp-next{ right:14px; }
+  @media (max-width:700px){ .experts{ padding:22px 16px; } .exp-nav{ display:none; } .expert{ flex-basis:62%; } }
+
+  /* ---------- все услуги: плитки с иллюстрациями (макет Насти «возможное оформление») ---------- */
+  .svc-grid{ display:grid; grid-template-columns:repeat(3,1fr); gap:16px; }
+  .svc-tile{
+    position:relative; display:flex; justify-content:space-between; gap:10px; min-height:150px;
+    padding:20px 18px 18px 22px; border-radius:18px; text-decoration:none;
+    background:var(--surface); border:1px solid var(--line); overflow:hidden;
+    transition:transform .2s ease, box-shadow .2s ease, border-color .2s ease;
+  }
+  .svc-tile:hover{ transform:translateY(-3px); box-shadow:var(--shadow); border-color:var(--text-hi); }
+  .svc-tile-copy{ display:flex; flex-direction:column; justify-content:space-between; gap:12px; min-width:0; }
+  .svc-tile h3{ font-family:'Inter',sans-serif; font-size:16.5px; font-weight:700; line-height:1.3; }
+  .svc-meta{ font-family:'JetBrains Mono',monospace; font-size:12.5px; color:var(--text-mid); border:1px solid var(--line); border-radius:999px; padding:4px 11px; align-self:flex-start; }
+  .svc-tile img{ width:44%; max-width:150px; height:110px; object-fit:contain; align-self:flex-end; flex-shrink:0; }
+  .svc-tile.is-key{ background:var(--form-bg); border-color:var(--form-bg); }
+  .svc-tile.is-key h3{ color:var(--form-ink); }
+  .svc-tile.is-key .svc-meta{ color:var(--form-ink); border-color:rgba(247,245,240,.3); }
+  .svc-tile.is-key img{ background:#F7F5F0; border-radius:14px; padding:6px; }
+  .svc-tile.is-warm{ background:color-mix(in srgb, var(--cta) 13%, var(--surface)); }
+  @media (max-width:900px){ .svc-grid{ grid-template-columns:repeat(2,1fr); } }
+  @media (max-width:560px){ .svc-grid{ grid-template-columns:1fr; } }
+
+  /* ---------- дополнительные услуги ---------- */
+  .extra-grid{ display:grid; grid-template-columns:repeat(3,1fr); gap:18px; }
+  .extra-card{ position:relative; display:flex; flex-direction:column; min-height:400px; padding:26px 24px; border-radius:28px;
+    text-decoration:none; overflow:hidden; border:1px solid var(--line); transition:transform .2s ease, box-shadow .2s ease; }
+  .extra-card:hover{ transform:translateY(-4px); box-shadow:var(--shadow); }
+  .extra-card h3{ font-size:22px; font-weight:700; line-height:1.25; max-width:12ch; }
+  .extra-card p{ margin:12px 0 0; font-size:14.5px; color:var(--text-mid); line-height:1.5; }
+  .extra-card img{ position:absolute; right:10px; bottom:0; height:72%; max-width:62%; object-fit:contain; object-position:bottom right; }
+  .extra-corner{ position:absolute; left:24px; bottom:24px; width:28px; height:28px; border-left:3px solid var(--text-hi); border-bottom:3px solid var(--text-hi); transform:rotate(-90deg); }
+  .extra-sout{ background:#F2E3CF; } .extra-opr{ background:var(--surface); } .extra-out{ background:var(--surface-raised); }
+  :root[data-theme="dark"] .extra-sout{ background:#3A3226; }
+  @media (prefers-color-scheme: dark){ :root:not([data-theme="light"]) .extra-sout{ background:#3A3226; } }
+  @media (max-width:900px){ .extra-grid{ grid-template-columns:1fr; } .extra-card{ min-height:320px; } }
+
+  .svc-cta{ margin-top:8px; padding:30px; border-radius:22px; background:var(--form-bg); color:var(--form-ink);
+    display:flex; align-items:center; justify-content:space-between; gap:20px; flex-wrap:wrap; }
+  .svc-cta h2{ color:var(--form-ink); font-size:clamp(22px,2.6vw,28px); }
+  .svc-cta p{ margin:8px 0 0; font-size:15px; max-width:52ch; color:rgba(247,245,240,.8); }
+
+  /* ---------- footer (по образцу 1-pa.ru, палитра МП) ---------- */
+  .site-foot{ background:var(--form-bg); color:var(--form-ink); padding-block:56px 0; margin-top:24px; }
+  .site-foot a{ color:inherit; text-decoration:none; }
+  .site-foot a:hover{ color:var(--cta); }
+  .foot-cols{ display:grid; grid-template-columns:1.1fr 2fr 0.9fr 1.3fr; gap:36px; }
+  .foot-logo{ display:inline-flex; align-items:center; gap:12px; }
+  .foot-logo img{ width:72px; height:auto; display:block; background:#fff; border-radius:10px; padding:6px; }
+  .foot-logo span{ font-family:'Unbounded',sans-serif; font-weight:700; font-size:14px; line-height:1.25; }
+  .foot-req{ margin:18px 0 16px; font-size:13px; line-height:1.7; color:rgba(247,245,240,0.72); font-family:'JetBrains Mono',monospace; }
+  .foot-badge{ display:inline-flex; align-items:center; justify-content:center; min-width:150px; height:52px; padding:0 14px; border-radius:10px;
+    border:1px dashed rgba(247,245,240,0.35); font-size:12px; color:rgba(247,245,240,0.6); }
+  .foot-h{ font-family:'Unbounded',sans-serif; font-weight:700; font-size:16px; margin:0 0 16px; color:var(--form-ink); }
+  .foot-list{ list-style:none; margin:0; padding:0; display:grid; gap:9px; font-size:14px; color:rgba(247,245,240,0.82); }
+  .foot-list-2{ grid-template-columns:1fr 1fr; column-gap:24px; }
+  .foot-contact{ display:flex; flex-direction:column; gap:10px; font-size:14px; color:rgba(247,245,240,0.82); }
+  .foot-phone{ font-family:'Unbounded',sans-serif; font-weight:700; font-size:19px; color:var(--form-ink); }
+  .foot-social{ display:flex; gap:10px; margin:2px 0 4px; }
+  .foot-social a{ width:40px; height:40px; border-radius:50%; background:rgba(247,245,240,0.12); display:flex; align-items:center; justify-content:center; }
+  .foot-social a:hover{ background:var(--cta); color:var(--cta-ink); }
+  .foot-social svg{ width:20px; height:20px; }
+  .foot-mail{ font-weight:600; font-size:16px; color:var(--form-ink); }
+  .foot-bottom{ margin-top:44px; padding-block:18px; border-top:1px solid rgba(247,245,240,0.16);
+    display:flex; gap:22px; flex-wrap:wrap; font-size:13px; color:rgba(247,245,240,0.6); }
+  .foot-bottom a{ text-decoration:underline; text-underline-offset:3px; }
+  @media (max-width:980px){ .foot-cols{ grid-template-columns:1fr 1fr; } }
+  @media (max-width:600px){ .foot-cols{ grid-template-columns:1fr; } .foot-list-2{ grid-template-columns:1fr 1fr; } }
 </style>
 </head>
 <body>
@@ -206,183 +325,286 @@
     </a>
     <nav class="topbar-nav">
       <a href="index.html#trust">О компании</a>
-      <a href="https://www.serconsrus.ru/services/" target="_blank" rel="noopener">Услуги</a>
+      <a href="services.html">Услуги</a>
     </nav>
     <div class="topbar-right">
       <span class="phone">+7 (XXX) XXX-XX-XX</span>
-      <a href="index.html#form" class="btn btn-solid">Оставить заявку</a>
+      <a href="#svc-form" class="btn btn-solid">Оставить заявку</a>
     </div>
   </div>
 </header>
 
 <main>
+  <!-- ШАПКА-ПЕРЕКЛЮЧАТЕЛЬ -->
   <section class="svc-hero">
     <div class="wrap">
       <a href="index.html#top" class="back-link">← На главную</a>
-      <p class="eyebrow">Все направления</p>
-      <h1>Услуги «Московского профессионала»</h1>
-      <p class="lede" style="margin-top:14px;">Четыре направления, внутри каждого — конкретные услуги. Разверните категорию, чтобы увидеть полный список.</p>
+      <div class="switch-grid">
+        <div>
+          <div class="switch-tabs" role="tablist" aria-label="Направления">
+            <button class="switch-tab" role="tab" id="tab-uc" aria-controls="panel-uc" aria-selected="true">Учебный центр</button>
+            <button class="switch-tab" role="tab" id="tab-sout" aria-controls="panel-sout" aria-selected="false" tabindex="-1">Лаборатория СОУТ</button>
+            <button class="switch-tab" role="tab" id="tab-cons" aria-controls="panel-cons" aria-selected="false" tabindex="-1">Консалтинг</button>
+          </div>
+          <div class="switch-panel" role="tabpanel" id="panel-uc" aria-labelledby="tab-uc">
+            <p>Официальный учебный центр с лицензией и аккредитацией Минтруда по охране труда.</p>
+            <p>Обучаем так, как удобно вашему бизнесу:</p>
+            <ul>
+              <li><b>Дистанционно</b> на нашей платформе — без отрыва от производства.</li>
+              <li><b>С выездом преподавателя</b> на ваш объект или склад.</li>
+            </ul>
+            <p>Выдаём легитимные удостоверения и документы, которые проходят любые проверки.</p>
+            <a href="#svc-form" class="btn btn-solid">Оставить заявку <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+          </div>
+          <!-- TODO(Настя): текст для «Лаборатории СОУТ» -->
+          <div class="switch-panel" role="tabpanel" id="panel-sout" aria-labelledby="tab-sout" hidden>
+            <p>Специальная оценка условий труда на рабочих местах вашего предприятия: замеры, протоколы и итоговый отчёт.</p>
+            <p>Сроки — от 1 недели. Стоимость зависит от числа рабочих мест.</p>
+            <a href="#svc-form" class="btn btn-solid">Оставить заявку <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+          </div>
+          <!-- TODO(Настя): текст для «Консалтинга» -->
+          <div class="switch-panel" role="tabpanel" id="panel-cons" aria-labelledby="tab-cons" hidden>
+            <p>СУОТ, программы по электро- и пожарной безопасности, годовые отчёты по экологии и ОПО.</p>
+            <p>Помогаем с проверками и лицензиями Ростехнадзора — документы готовим под ключ.</p>
+            <a href="#svc-form" class="btn btn-solid">Оставить заявку <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+          </div>
+        </div>
+        <div class="switch-visual">
+          <div class="slider" data-for="panel-uc">
+            <div class="slides">
+                <figure class="slide is-active"><img src="assets/img/photos/license-1.webp" alt="Выписка из реестра лицензий Департамента образования и науки Москвы" loading="eager"><figcaption>Лицензия на образовательную деятельность</figcaption></figure>
+                <figure class="slide"><img src="assets/img/photos/license-2.webp" alt="Выписка из реестра организаций, оказывающих услуги в области охраны труда" loading="lazy"><figcaption>Аккредитация в области охраны труда</figcaption></figure>
+                <figure class="slide"><img src="assets/img/photos/class-1.webp" alt="Учебная аудитория со столами и стульями" loading="lazy"><figcaption>Учебная аудитория</figcaption></figure>
+                <figure class="slide"><img src="assets/img/photos/class-3.webp" alt="Аудитория с проектором и экраном" loading="lazy"><figcaption>Аудитория с проектором</figcaption></figure>
+                <figure class="slide"><img src="assets/img/photos/door.webp" alt="Вход в учебные аудитории на втором этаже" loading="lazy"><figcaption>Учебные аудитории, 2 этаж</figcaption></figure>
+            </div>
+            <div class="dots"><button class="dot" aria-label="Слайд 1" aria-current="true"></button><button class="dot" aria-label="Слайд 2"></button><button class="dot" aria-label="Слайд 3"></button><button class="dot" aria-label="Слайд 4"></button><button class="dot" aria-label="Слайд 5"></button></div>
+          </div>
+          <img class="switch-art" data-for="panel-sout" src="assets/img/services/sout.webp" alt="Специалист по СОУТ с прибором и чек-листом" hidden>
+          <img class="switch-art" data-for="panel-cons" src="assets/img/services/autsorsing.webp" alt="Папки с документами «Аутсорсинг, разработка документов»" hidden>
+        </div>
+      </div>
     </div>
   </section>
 
-  <section style="padding-top:0;">
+  <!-- ЭКСПЕРТЫ -->
+  <section style="padding-top:24px;">
     <div class="wrap">
-      <div class="cat-list" id="catList">
-
-        <div class="cat">
-          <button class="cat-head" aria-expanded="false">
-            <span class="cat-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M22 10 12 5 2 10l10 5 10-5Z"/><path d="M6 12v5c0 1.5 2.5 3 6 3s6-1.5 6-3v-5"/></svg></span>
-            <span class="cat-title">
-              <h3>Обучение рабочих</h3>
-              <p>Дистанционно или с выездом преподавателя на предприятие</p>
-            </span>
-            <span class="cat-count">4 услуги</span>
-            <svg class="cat-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>
-          </button>
-          <div class="cat-body">
-            <div class="cat-body-inner">
-              <p class="svc-lede">По окончании — удостоверения установленного образца.</p>
-              <ul class="svc-items">
-                <li>Дистанционное обучение</li>
-                <li>Обучение с выездом преподавателя на предприятие</li>
-                <li>Группы от 3 до 100+ человек</li>
-                <li>Удостоверения установленного образца</li>
-              </ul>
-              <span class="cat-tag">от 2 000 ₽ за удостоверение</span>
-            </div>
-          </div>
+      <div class="section-head"><h2>Наши эксперты на связи 24/7</h2></div>
+      <!-- TODO(Настя): фото и подписи экспертов -->
+      <div class="experts">
+        <button class="exp-nav exp-prev" aria-label="Назад"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg></button>
+        <div class="experts-track" id="expertsTrack">
+          <figure class="expert"><div class="expert-photo">Фото эксперта</div><figcaption>Имя Фамилия<span>Должность</span></figcaption></figure>
+          <figure class="expert"><div class="expert-photo">Фото эксперта</div><figcaption>Имя Фамилия<span>Должность</span></figcaption></figure>
+          <figure class="expert"><div class="expert-photo">Фото эксперта</div><figcaption>Имя Фамилия<span>Должность</span></figcaption></figure>
+          <figure class="expert"><div class="expert-photo">Фото эксперта</div><figcaption>Имя Фамилия<span>Должность</span></figcaption></figure>
+          <figure class="expert"><div class="expert-photo">Фото эксперта</div><figcaption>Имя Фамилия<span>Должность</span></figcaption></figure>
+          <figure class="expert"><div class="expert-photo">Фото эксперта</div><figcaption>Имя Фамилия<span>Должность</span></figcaption></figure>
         </div>
-
-        <div class="cat">
-          <button class="cat-head" aria-expanded="false">
-            <span class="cat-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg></span>
-            <span class="cat-title">
-              <h3>Нестандартные программы</h3>
-              <p>Разрабатываем под конкретную задачу заказчика</p>
-            </span>
-            <span class="cat-count">5 услуг</span>
-            <svg class="cat-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>
-          </button>
-          <div class="cat-body">
-            <div class="cat-body-inner">
-              <p class="svc-lede">То, за что берётся только 20% рынка.</p>
-              <ul class="svc-items">
-                <li>Обучение по 1С</li>
-                <li>Работа на автопогрузчиках</li>
-                <li>Работа на электротележках</li>
-                <li>Отработка на оборудовании заказчика</li>
-                <li>Повышение квалификации</li>
-              </ul>
-              <span class="cat-tag">от 100 000 ₽ за программу</span>
-            </div>
-          </div>
-        </div>
-
-        <div class="cat">
-          <button class="cat-head" aria-expanded="false">
-            <span class="cat-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M9 13h6M9 17h6"/></svg></span>
-            <span class="cat-title">
-              <h3>Консалтинг и документация</h3>
-              <p>СУОТ, электро- и пожарная безопасность, экология, ОПО</p>
-            </span>
-            <span class="cat-count">7 услуг</span>
-            <svg class="cat-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>
-          </button>
-          <div class="cat-body">
-            <div class="cat-body-inner">
-              <p class="svc-lede">Помощь с проверками и лицензиями Ростехнадзора.</p>
-              <ul class="svc-items">
-                <li>Разработка СУОТ</li>
-                <li>Программы по электробезопасности</li>
-                <li>Программы по пожарной безопасности</li>
-                <li>Годовые отчёты по экологии</li>
-                <li>Отчётность по ОПО</li>
-                <li>Сопровождение проверок</li>
-                <li>Получение лицензий Ростехнадзора</li>
-              </ul>
-              <span class="cat-tag">от 20 000 ₽ за пакет</span>
-            </div>
-          </div>
-        </div>
-
-        <div class="cat">
-          <button class="cat-head" aria-expanded="false">
-            <span class="cat-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 15a4 4 0 1 0 0-8 4 4 0 0 0 0 8Z"/><path d="M12 1v4M12 19v4M4.2 4.2l2.8 2.8M17 17l2.8 2.8M1 12h4M19 12h4M4.2 19.8 7 17M17 7l2.8-2.8"/></svg></span>
-            <span class="cat-title">
-              <h3>Аттестация в Ростехнадзоре</h3>
-              <p>Формат: пришёл, сел, ушёл — экзамен сдан</p>
-            </span>
-            <span class="cat-count">3 услуги</span>
-            <svg class="cat-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>
-          </button>
-          <div class="cat-body">
-            <div class="cat-body-inner">
-              <p class="svc-lede">Организуем аттестацию руководителей с гарантией сдачи.</p>
-              <ul class="svc-items">
-                <li>Аттестация руководителей</li>
-                <li>Электробезопасность</li>
-                <li>Промышленная безопасность</li>
-              </ul>
-              <span class="cat-tag">от 45 000 ₽</span>
-            </div>
-          </div>
-        </div>
-
+        <button class="exp-nav exp-next" aria-label="Вперёд"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg></button>
       </div>
+    </div>
+  </section>
 
+  <!-- ВСЕ УСЛУГИ -->
+  <section id="all" style="padding-top:24px;">
+    <div class="wrap">
+      <div class="section-head"><p class="eyebrow">Учебный центр</p><h2>Все услуги</h2></div>
+      <div class="svc-grid">
+        <a href="#svc-form" class="svc-tile ">
+          <span class="svc-tile-copy"><h3>Охрана труда, высота и ОЗП</h3><span class="svc-meta">от 8 ч.</span></span>
+          <img src="assets/img/services/ohrana-truda.webp" alt="Каска, перчатки и планшет с чек-листом" loading="lazy">
+        </a>
+        <a href="#svc-form" class="svc-tile ">
+          <span class="svc-tile-copy"><h3>Пожарная безопасность</h3><span class="svc-meta">от 40 ч.</span></span>
+          <img src="assets/img/services/pozharnaya.webp" alt="Огнетушитель и пожарный рукав" loading="lazy">
+        </a>
+        <a href="#svc-form" class="svc-tile ">
+          <span class="svc-tile-copy"><h3>Транспортная безопасность</h3><span class="svc-meta">от 40 ч.</span></span>
+          <img src="assets/img/services/transport.webp" alt="Грузовик, поезд и самолёт" loading="lazy">
+        </a>
+        <a href="#svc-form" class="svc-tile is-key">
+          <span class="svc-tile-copy"><h3>Прохождение НОК</h3><span class="svc-meta">услуги</span></span>
+          <img src="assets/img/icons/dir-consulting.webp" alt="Специалист в каске с документами" loading="lazy">
+        </a>
+        <a href="#svc-form" class="svc-tile is-key">
+          <span class="svc-tile-copy"><h3>Помощь с Ростехнадзором</h3><span class="svc-meta">услуги</span></span>
+          <img src="assets/img/icons/dir-rostekhnadzor.webp" alt="Щит с гербом России" loading="lazy">
+        </a>
+        <a href="#svc-form" class="svc-tile is-key">
+          <span class="svc-tile-copy"><h3>Разработка документов</h3><span class="svc-meta">услуги</span></span>
+          <img src="assets/img/icons/pain-papers.webp" alt="Папки с документами" loading="lazy">
+        </a>
+        <a href="#svc-form" class="svc-tile ">
+          <span class="svc-tile-copy"><h3>Электробезопасность и тепловые энергоустановки</h3><span class="svc-meta">от 40 ч.</span></span>
+          <img src="assets/img/services/elektro.webp" alt="Подстанция и мультиметр" loading="lazy">
+        </a>
+        <a href="#svc-form" class="svc-tile ">
+          <span class="svc-tile-copy"><h3>Рабочие профессии</h3><span class="svc-meta">от 120 ч.</span></span>
+          <img src="assets/img/services/rabochie.webp" alt="Спецовка и инструменты" loading="lazy">
+        </a>
+        <a href="#svc-form" class="svc-tile ">
+          <span class="svc-tile-copy"><h3>Промышленная безопасность</h3><span class="svc-meta">от 40 ч.</span></span>
+          <img src="assets/img/services/promyshlennaya.webp" alt="Завод и щит с шестерёнкой" loading="lazy">
+        </a>
+        <a href="#svc-form" class="svc-tile is-warm">
+          <span class="svc-tile-copy"><h3>Госзакупки</h3><span class="svc-meta">от 40 ч.</span></span>
+          <img src="assets/img/services/goszakupki.webp" alt="Документ с гербом и молоток судьи" loading="lazy">
+        </a>
+        <a href="#svc-form" class="svc-tile is-warm">
+          <span class="svc-tile-copy"><h3>Бухгалтерия и кадры</h3><span class="svc-meta">от 40 ч.</span></span>
+          <img src="assets/img/services/buhgalteriya.webp" alt="Книги, сертификат и видеоурок" loading="lazy">
+        </a>
+        <a href="#svc-form" class="svc-tile is-warm">
+          <span class="svc-tile-copy"><h3>Проектирование, строительство</h3><span class="svc-meta">от 40 ч.</span></span>
+          <img src="assets/img/services/proektirovanie.webp" alt="Чертежи и монитор с планом здания" loading="lazy">
+        </a>
+        <a href="#svc-form" class="svc-tile ">
+          <span class="svc-tile-copy"><h3>Гражданская оборона и ЧС</h3><span class="svc-meta">от 40 ч.</span></span>
+          <img src="assets/img/services/go-chs.webp" alt="Мегафон, аптечка и укрытие" loading="lazy">
+        </a>
+        <a href="#svc-form" class="svc-tile ">
+          <span class="svc-tile-copy"><h3>Экологическая безопасность</h3><span class="svc-meta">от 40 ч.</span></span>
+          <img src="assets/img/services/eko.webp" alt="Планета, листья и знак переработки" loading="lazy">
+        </a>
+        <a href="#svc-form" class="svc-tile ">
+          <span class="svc-tile-copy"><h3>Водители и БДД</h3><span class="svc-meta">от 40 ч.</span></span>
+          <img src="assets/img/services/voditeli.webp" alt="Грузовик, руль и удостоверение" loading="lazy">
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ДОПОЛНИТЕЛЬНЫЕ УСЛУГИ -->
+  <section style="padding-top:24px;">
+    <div class="wrap">
+      <div class="section-head"><h2>Дополнительные услуги</h2></div>
+      <div class="extra-grid">
+        <a href="#svc-form" class="extra-card extra-sout"><h3>Специальная оценка условий труда</h3><p>от 1 нед.<br>от 15 000 ₽</p><img src="assets/img/services/sout.webp" alt="" loading="lazy"><span class="extra-corner"></span></a>
+        <a href="#svc-form" class="extra-card extra-opr"><h3>Оценка проф. рисков (ОПР)</h3><p>от 1 нед.<br>от 5 000 ₽</p><img src="assets/img/services/opr.webp" alt="" loading="lazy"><span class="extra-corner"></span></a>
+        <a href="#svc-form" class="extra-card extra-out"><h3>Аутсорсинг и консалтинг</h3><p>от 3 дней<br>от 15 000 ₽</p><img src="assets/img/services/autsorsing.webp" alt="" loading="lazy"><span class="extra-corner"></span></a>
+      </div>
+    </div>
+  </section>
+
+  <section id="svc-form" style="padding-top:24px;">
+    <div class="wrap">
       <div class="svc-cta">
-        <p>Не нашли нужную услугу в списке? Опишите задачу — подберём решение индивидуально.</p>
-        <a href="index.html#form" class="btn btn-solid">Оставить заявку</a>
+        <div><h2>Отдайте задачу нам</h2><p>Не нашли нужную услугу? Опишите задачу — перезвоним в ближайшее время и подберём решение.</p></div>
+        <a href="index.html#form" class="btn btn-solid">Оставить заявку <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
       </div>
     </div>
   </section>
 </main>
 
-<footer>
+<footer class="site-foot">
   <div class="wrap">
-    <div class="foot-grid">
-      <div class="foot-brand">
-        <div class="brand">
-          <span class="mark"><img src="assets/logo-icon.png" alt="Московский профессионал"></span>
-          <span class="brand-word">Московский профессионал</span>
-        </div>
-        <p>Учебный центр «Московский профессионал». Обучение, аттестация и консалтинг для промышленных предприятий.</p>
+    <div class="foot-cols">
+      <div>
+        <a href="index.html#top" class="foot-logo"><img src="assets/logo-icon.png" alt=""><span>Московский<br>профессионал</span></a>
+        <p class="foot-req">ОГРН 1257700388835<br>ИНН 9702077586<br>КПП 770201001</p>
+        <!-- TODO(Настя): бейдж рейтинга Яндекса -->
+        <span class="foot-badge">Рейтинг в Яндексе</span>
       </div>
-      <div class="foot-contacts">
-        <a href="tel:+7">+7 (XXX) XXX-XX-XX</a>
-        <a href="mailto:info@mosprof.ru">info@mosprof.ru</a>
-        <a href="https://t.me/mosprof">@mosprof</a>
+      <div>
+        <h3 class="foot-h">Учебный центр</h3>
+        <ul class="foot-list foot-list-2">
+          <li><a href="services.html">Охрана труда</a></li>
+          <li><a href="services.html">Строительство</a></li>
+          <li><a href="services.html">Пожарная безопасность</a></li>
+          <li><a href="services.html">Проектирование</a></li>
+          <li><a href="services.html">Промышленная безопасность</a></li>
+          <li><a href="services.html">Лифтовая отрасль</a></li>
+          <li><a href="services.html">Электробезопасность</a></li>
+          <li><a href="services.html">СОУТ</a></li>
+          <li><a href="services.html">ГО и ЧС</a></li>
+          <li><a href="services.html">Аутсорсинг по охране труда</a></li>
+          <li><a href="services.html">Транспортная безопасность</a></li>
+          <li><a href="services.html">Рабочие профессии</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3 class="foot-h">Полезное</h3>
+        <ul class="foot-list">
+          <li><a href="#">Команда</a></li>
+          <li><a href="#">Лицензии</a></li>
+          <li><a href="index.html#trust">О компании</a></li>
+          <li><a href="index.html#form">Контакты</a></li>
+        </ul>
+      </div>
+      <div class="foot-contact">
+        <a href="tel:+7XXXXXXXXXX" class="foot-phone">+7 (XXX) XXX-XX-XX</a>
+        <!-- TODO(Настя): ссылки на соцсети -->
+        <div class="foot-social">
+          <a href="#" aria-label="MAX"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.4 8.4 0 0 1-9 8.4 8.6 8.6 0 0 1-4-.9L3 20l1.1-4.2A8.4 8.4 0 1 1 21 11.5z"/></svg></a>
+          <a href="https://t.me/mosprof" aria-label="Telegram" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m22 2-7 20-4-9-9-4Z"/><path d="M22 2 11 13"/></svg></a>
+        </div>
+        <a href="mailto:info@mosprof.ru" class="foot-mail">info@mosprof.ru</a>
+        <span>107031, г. Москва, ул. Кузнецкий Мост, д. 21/5, помещ. 1</span>
+        <span>ПН–ПТ с 9 до 18<br>СБ–ВС выходные</span>
       </div>
     </div>
-    <div class="copyright">© 2024–2026 Московский Профессионал. Все права защищены.</div>
+    <div class="foot-bottom">
+      <span>© 2026 Московский профессионал</span>
+      <a href="#">Политика конфиденциальности</a>
+      <a href="#">Согласие на обработку персональных данных</a>
+      <a href="#">Карта сайта</a>
+    </div>
   </div>
 </footer>
 
 <script>
+  // Переключатель направлений: активный пункт выделен, справа — своя иллюстрация.
   (function(){
-    document.querySelectorAll('.cat-head').forEach(function(btn){
-      btn.addEventListener('click', function(){
-        var cat = btn.closest('.cat');
-        var body = cat.querySelector('.cat-body');
-        var isOpen = cat.classList.contains('open');
-        document.querySelectorAll('.cat.open').forEach(function(openCat){
-          if (openCat !== cat) {
-            openCat.classList.remove('open');
-            openCat.querySelector('.cat-head').setAttribute('aria-expanded', 'false');
-            openCat.querySelector('.cat-body').style.maxHeight = null;
-          }
-        });
-        if (isOpen) {
-          cat.classList.remove('open');
-          btn.setAttribute('aria-expanded', 'false');
-          body.style.maxHeight = null;
-        } else {
-          cat.classList.add('open');
-          btn.setAttribute('aria-expanded', 'true');
-          body.style.maxHeight = body.scrollHeight + 'px';
-        }
+    var tabs = [].slice.call(document.querySelectorAll('.switch-tab'));
+    var visuals = [].slice.call(document.querySelectorAll('.switch-visual [data-for]'));
+    function select(tab, focus){
+      tabs.forEach(function(t){
+        var on = t === tab;
+        t.setAttribute('aria-selected', on ? 'true' : 'false');
+        t.tabIndex = on ? 0 : -1;
+        document.getElementById(t.getAttribute('aria-controls')).hidden = !on;
+      });
+      visuals.forEach(function(v){ v.hidden = v.dataset.for !== tab.getAttribute('aria-controls'); });
+      if (focus) tab.focus();
+    }
+    tabs.forEach(function(t, i){
+      t.addEventListener('click', function(){ select(t); });
+      t.addEventListener('mouseenter', function(){ if (window.matchMedia('(hover:hover)').matches) select(t); });
+      t.addEventListener('keydown', function(e){
+        var d = e.key === 'ArrowDown' || e.key === 'ArrowRight' ? 1 : e.key === 'ArrowUp' || e.key === 'ArrowLeft' ? -1 : 0;
+        if (d){ e.preventDefault(); select(tabs[(i + d + tabs.length) % tabs.length], true); }
       });
     });
+  })();
+
+  // Слайдер лицензий и аудиторий: листается сам, точки переключают вручную.
+  (function(){
+    var slides = [].slice.call(document.querySelectorAll('.slide'));
+    var dots = [].slice.call(document.querySelectorAll('.dot'));
+    var cur = 0, timer;
+    function show(n){
+      cur = (n + slides.length) % slides.length;
+      slides.forEach(function(s, i){ s.classList.toggle('is-active', i === cur); });
+      dots.forEach(function(d, i){ d.setAttribute('aria-current', i === cur ? 'true' : 'false'); });
+    }
+    function auto(){
+      clearInterval(timer);
+      if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+      timer = setInterval(function(){ show(cur + 1); }, 3500);
+    }
+    dots.forEach(function(d, i){ d.addEventListener('click', function(){ show(i); auto(); }); });
+    auto();
+  })();
+
+  // Карусель экспертов: стрелки прокручивают на одну карточку.
+  (function(){
+    var track = document.getElementById('expertsTrack');
+    if (!track) return;
+    function step(dir){ var card = track.querySelector('.expert'); track.scrollBy({ left: dir * (card.offsetWidth + 18), behavior: 'smooth' }); }
+    document.querySelector('.exp-prev').addEventListener('click', function(){ step(-1); });
+    document.querySelector('.exp-next').addEventListener('click', function(){ step(1); });
   })();
 </script>
 
