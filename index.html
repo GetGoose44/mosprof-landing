@@ -348,13 +348,14 @@
     }
   }
   .flip-card:hover .flip-hint{ color:var(--accent); }
+  /* обратная сторона карточек — жирный белый текст (правка Насти 02.12: на тёмном фоне не читался) */
   .flip-back-lede{
-    margin:0; font-family:'JetBrains Mono',monospace; font-size:11px; text-transform:uppercase;
-    letter-spacing:0.08em; color:var(--cta);
+    margin:0; font-family:'JetBrains Mono',monospace; font-size:13px; font-weight:700; text-transform:uppercase;
+    letter-spacing:0.06em; color:#FFFFFF;
   }
-  .flip-back-text{ margin:0; font-size:15px; color:var(--form-ink); line-height:1.55; }
+  .flip-back-text{ margin:0; font-size:15.5px; font-weight:600; color:#FFFFFF; line-height:1.55; }
   .flip-back .svc-items{ display:flex; flex-direction:column; gap:7px; list-style:none; margin:0; padding:0; }
-  .flip-back .svc-items li{ font-size:13.5px; color:var(--form-ink); opacity:0.92; display:flex; gap:8px; align-items:flex-start; }
+  .flip-back .svc-items li{ font-size:14px; font-weight:600; color:#FFFFFF; display:flex; gap:8px; align-items:flex-start; }
   .flip-back .svc-items li::before{ content:''; width:5px; height:5px; border-radius:50%; background:var(--cta); margin-top:7px; flex-shrink:0; }
   .flip-back .svc-items-sm li{ font-size:12.5px; }
   .flip-back-link{ margin-top:auto; font-size:13.5px; font-weight:700; color:var(--cta); text-decoration:none; }
@@ -455,16 +456,17 @@
     pointer-events:none; user-select:none; z-index:0;
   }
   .why-item:hover .why-num{ opacity:0.55; transform:translateY(-3px); }
+  /* галочки «Почему мы» — в оранжевом акценте (правка Насти 02.12: «добавить цвет») */
   .check{
     width:30px; height:30px; border-radius:9px; flex-shrink:0;
-    background:var(--accent-pale); display:flex; align-items:center; justify-content:center;
+    background:var(--cta); display:flex; align-items:center; justify-content:center;
     position:relative; z-index:1;
     transition:transform .3s cubic-bezier(.34,1.56,.64,1), background .3s ease;
   }
   .why-item:hover .check{ transform:scale(1.15); background:var(--accent); }
   .why-item:hover .check path{ stroke:var(--accent-ink); }
   .check svg{ width:15px; height:15px; }
-  .check path{ stroke:var(--accent); transition:stroke .3s ease; }
+  .check path{ stroke:var(--cta-ink); transition:stroke .3s ease; }
   .why-item h3{ font-size:16px; font-weight:700; margin-bottom:5px; position:relative; z-index:1; }
   .why-item p{ margin:0; font-size:14px; color:var(--text-mid); position:relative; z-index:1; }
   @media (prefers-reduced-motion: reduce){
@@ -899,6 +901,7 @@
           <div><h3>Опыт в промышленности</h3><p>Понимаем специфику заводов, строек и оборонных предприятий. Говорим на вашем языке.</p></div>
         </div>
       </div>
+      <p class="services-more"><a href="services.html" class="btn btn-solid services-more-btn">Полный список услуг <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></p>
     </div>
   </section>
 
@@ -931,6 +934,7 @@
         <div class="step"><div class="step-num">03</div><h3>Обучение / работа</h3><p>Запускаем обучение дистанционно или выезжаем к вам. Параллельно готовим документацию.</p></div>
         <div class="step"><div class="step-num">04</div><h3>Результат</h3><p>Удостоверения, протоколы, акты — всё в порядке. Вы спокойны перед любой проверкой.</p></div>
       </div>
+      <p class="services-more"><a href="services.html" class="btn btn-solid services-more-btn">Полный список услуг <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></p>
     </div>
   </section>
 
