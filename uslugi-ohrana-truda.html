@@ -1,0 +1,600 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Охрана труда, высота и ОЗП — Московский профессионал</title>
+<link rel="icon" type="image/png" href="assets/logo-badge.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;700;800;900&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<style>
+
+  :root{
+    /* палитра Насти (23.11): глубокий синий #172B45, оранжевый #E5A04B,
+       светло-серый #E8EDF1, молочный #F7F5F0, графит #29333F */
+    --bg:#F7F5F0;
+    --surface:#FFFFFF;
+    --surface-raised:#E8EDF1;
+    --line:#D9DFE5;
+    --text-hi:#172B45;
+    --text-mid:#29333F;
+    --text-low:#66717D;
+    --accent:#172B45;
+    --accent-ink:#FFFFFF;
+    --accent-pale:#E8EDF1;
+    --cta:#E5A04B;
+    --cta-ink:#172B45;
+    --warn:#E5A04B;
+    --shadow: 0 18px 40px -24px rgba(23,43,69,0.30);
+    --form-bg:#172B45;
+    --form-ink:#F7F5F0;
+  }
+  @media (prefers-color-scheme: dark){
+    :root:not([data-theme="light"]){
+      --bg:#0F1D30;
+      --surface:#172B45;
+      --surface-raised:#1E3554;
+      --line:rgba(232,237,241,0.14);
+      --text-hi:#F7F5F0;
+      --text-mid:#C9D1DA;
+      --text-low:#8D99A7;
+      --accent:#E5A04B;
+      --accent-ink:#172B45;
+      --accent-pale:rgba(229,160,75,0.14);
+      --cta:#E5A04B;
+      --cta-ink:#172B45;
+      --warn:#E5A04B;
+      --form-bg:#0B1624;
+      --shadow: 0 24px 56px -28px rgba(0,0,0,0.6);
+    }
+  }
+  :root[data-theme="dark"]{
+    --bg:#0F1D30;
+    --surface:#172B45;
+    --surface-raised:#1E3554;
+    --line:rgba(232,237,241,0.14);
+    --text-hi:#F7F5F0;
+    --text-mid:#C9D1DA;
+    --text-low:#8D99A7;
+    --accent:#E5A04B;
+    --accent-ink:#172B45;
+    --accent-pale:rgba(229,160,75,0.14);
+    --cta:#E5A04B;
+    --cta-ink:#172B45;
+    --warn:#E5A04B;
+    --form-bg:#0B1624;
+    --shadow: 0 24px 56px -28px rgba(0,0,0,0.6);
+  }
+
+  *{ box-sizing:border-box; }
+  html,body{ margin:0; }
+  body{
+    background:var(--bg);
+    color:var(--text-mid);
+    font-family:'Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;
+    font-size:16px;
+    line-height:1.6;
+    -webkit-font-smoothing:antialiased;
+  }
+  img{ max-width:100%; }
+  a{ color:inherit; }
+  @media (prefers-reduced-motion: reduce){
+    *{ animation-duration:0.001ms !important; transition-duration:0.001ms !important; }
+  }
+
+  .wrap{ max-width:1180px; margin:0 auto; padding-inline:24px; }
+  section{ padding-block:88px; }
+  h1,h2,h3{ font-family:'Unbounded',sans-serif; color:var(--text-hi); text-wrap:balance; margin:0; }
+  .eyebrow{
+    font-family:'JetBrains Mono',ui-monospace,monospace;
+    font-size:12.5px; letter-spacing:0.14em; text-transform:uppercase;
+    color:var(--accent); margin:0 0 14px; display:flex; align-items:center; gap:10px;
+  }
+  .eyebrow::before{ content:''; width:22px; height:2px; background:var(--cta); display:inline-block; }
+  .lede{ font-size:17.5px; color:var(--text-mid); max-width:62ch; }
+  .num{ font-family:'JetBrains Mono',ui-monospace,monospace; font-variant-numeric:tabular-nums; }
+
+  /* ---------- contact bar ---------- */
+  .contactbar{
+    background:var(--form-bg); color:var(--form-ink);
+    font-family:'JetBrains Mono',monospace; font-size:12.5px;
+  }
+  .contactbar-inner{
+    display:flex; align-items:center; justify-content:space-between; gap:16px;
+    padding-block:8px; flex-wrap:wrap;
+  }
+  .contactbar-links{ display:flex; align-items:center; gap:20px; flex-wrap:wrap; }
+  .contactbar a{ color:inherit; text-decoration:none; opacity:0.88; display:inline-flex; align-items:center; gap:6px; }
+  .contactbar a:hover{ opacity:1; color:var(--cta); }
+  .contactbar svg{ width:13px; height:13px; flex-shrink:0; }
+  .contactbar-hours{ opacity:0.7; white-space:nowrap; }
+  @media (max-width:760px){
+    .contactbar-inner{ justify-content:flex-start; overflow-x:auto; flex-wrap:nowrap; -webkit-overflow-scrolling:touch; }
+    .contactbar-hours{ display:none; }
+  }
+
+  /* ---------- top bar ---------- */
+  .topbar{
+    position:sticky; top:0; z-index:40;
+    background:color-mix(in srgb, var(--bg) 86%, transparent);
+    backdrop-filter:blur(10px);
+    border-bottom:1px solid var(--line);
+  }
+  .topbar-inner{ display:flex; align-items:center; justify-content:space-between; gap:16px; padding-block:14px; }
+  .brand{ display:flex; align-items:center; gap:12px; text-decoration:none; }
+  .mark{ display:flex; align-items:center; width:84px; flex-shrink:0; }
+  .mark img{ width:100%; height:auto; display:block; }
+  .brand-word{ font-family:'Unbounded',sans-serif; font-weight:700; font-size:14.5px; color:var(--text-hi); line-height:1.25; letter-spacing:0.01em; }
+  .brand-word small{ display:block; font-family:'JetBrains Mono',monospace; font-weight:500; font-size:10.5px; color:var(--text-low); letter-spacing:0.08em; text-transform:uppercase; margin-top:2px; }
+  .topbar-nav{ display:flex; align-items:center; gap:28px; margin-inline:auto; padding-left:40px; }
+  .topbar-nav a{
+    font-size:14.5px; font-weight:500; color:var(--text-mid); text-decoration:none;
+    transition:color .15s ease; white-space:nowrap;
+  }
+  .topbar-nav a:hover{ color:var(--accent); }
+  .topbar-right{ display:flex; align-items:center; gap:18px; }
+  .phone{ font-family:'JetBrains Mono',monospace; font-size:14px; color:var(--text-mid); white-space:nowrap; }
+  @media (max-width:860px){
+    .topbar-nav{ display:none; }
+  }
+  @media (max-width:560px){
+    .topbar-right .phone{ display:none; }
+    .btn{ padding:9px 16px; font-size:13px; }
+  }
+  @media (max-width:520px){
+    .brand-word{ display:none; }
+    .mark{ width:56px; }
+  }
+  .btn{
+    font-family:'Inter',sans-serif; font-weight:600; font-size:14.5px;
+    padding:11px 22px; border-radius:999px; border:1px solid transparent;
+    cursor:pointer; text-decoration:none; display:inline-flex; align-items:center; gap:8px;
+    transition:transform .15s ease, box-shadow .15s ease, background .15s ease, border-color .15s ease;
+    white-space:nowrap;
+  }
+  .btn:active{ transform:scale(0.97); }
+  .btn-solid{ background:var(--cta); color:var(--cta-ink); }
+  .btn-solid:hover{ box-shadow:var(--shadow); }
+  .btn-outline{ background:transparent; color:var(--text-hi); border-color:var(--line); }
+  .btn-outline:hover{ border-color:var(--accent); color:var(--accent); }
+  .btn-ghost{ background:var(--surface-raised); color:var(--text-hi); }
+  .btn-ghost:hover{ background:var(--accent-pale); color:var(--accent); }
+
+  .stripe{
+    height:9px;
+    background:repeating-linear-gradient(135deg, var(--warn) 0 16px, transparent 16px 32px);
+    opacity:0.55;
+  }
+
+  /* ---------- generic section frame ---------- */
+  .section-alt{ background:var(--surface); }
+  .section-head{ max-width:640px; margin-bottom:48px; }
+  .section-head h2{ font-size:clamp(28px,3.6vw,40px); font-weight:800; margin-bottom:14px; }
+
+
+  section{ padding-block:72px; }
+  .section-head{ max-width:640px; margin-bottom:36px; }
+  .section-head h2{ font-size:clamp(26px,3.4vw,38px); font-weight:800; }
+
+  /* ---------- шапка-переключатель «Учебный центр / Лаборатория СОУТ / Консалтинг» ---------- */
+  .svc-hero{ padding-block:48px 56px; background:linear-gradient(180deg, var(--surface-raised), var(--bg)); }
+  .back-link{ font-family:'JetBrains Mono',monospace; font-size:13px; color:var(--text-low); text-decoration:none; display:inline-flex; gap:8px; margin-bottom:26px; }
+  .back-link:hover{ color:var(--text-hi); }
+  .switch-grid{ display:grid; grid-template-columns:1.05fr 0.95fr; gap:48px; align-items:center; }
+  .switch-tabs{ display:flex; flex-direction:column; align-items:flex-start; gap:6px; margin-bottom:24px; }
+  .switch-tab{
+    font-family:'Unbounded',sans-serif; font-weight:700; font-size:clamp(22px,2.6vw,32px); line-height:1.2;
+    color:var(--text-low); background:none; border:1.5px solid transparent; border-radius:999px;
+    padding:8px 22px; cursor:pointer; text-align:left; transition:color .2s ease, border-color .2s ease, background .2s ease;
+  }
+  .switch-tab:hover{ color:var(--text-hi); }
+  .switch-tab[aria-selected="true"]{ color:var(--text-hi); border-color:var(--cta); background:color-mix(in srgb, var(--cta) 16%, transparent); }
+  .switch-panel{ padding-left:22px; }
+  .switch-panel[hidden]{ display:none; }
+  .switch-panel p{ margin:0 0 10px; font-size:15.5px; color:var(--text-mid); max-width:56ch; }
+  .switch-panel ul{ margin:0 0 12px; padding-left:18px; font-size:15.5px; color:var(--text-mid); }
+  .switch-panel li{ margin-bottom:4px; }
+  .switch-panel .btn{ margin-top:12px; }
+  .switch-visual{ position:relative; border-radius:22px; background:var(--surface); border:1px solid var(--line); box-shadow:var(--shadow);
+    min-height:420px; display:flex; align-items:center; justify-content:center; overflow:hidden; }
+  .switch-visual > [hidden]{ display:none; }
+  .switch-art{ max-width:78%; max-height:360px; object-fit:contain; }
+  /* слайдер лицензий и фото аудиторий */
+  .slider{ width:100%; height:100%; display:flex; flex-direction:column; align-items:center; padding:22px 22px 16px; }
+  .slides{ position:relative; width:100%; height:380px; }
+  .slide{ position:absolute; inset:0; margin:0; display:flex; align-items:center; justify-content:center; opacity:0; transition:opacity .45s ease; }
+  .slide.is-active{ opacity:1; }
+  .slide img{ max-width:100%; max-height:100%; object-fit:contain; border-radius:10px; box-shadow:0 10px 30px -18px rgba(23,43,69,.5); }
+  .slide figcaption{ position:absolute; bottom:6px; left:50%; transform:translateX(-50%); font-size:12px; background:var(--surface); color:var(--text-mid); padding:3px 10px; border-radius:999px; white-space:nowrap; }
+  .dots{ display:flex; gap:10px; margin-top:14px; }
+  .dot{ width:10px; height:10px; border-radius:50%; border:none; padding:0; background:var(--line); cursor:pointer; }
+  .dot[aria-current="true"]{ background:var(--cta); }
+  @media (max-width:900px){ .switch-grid{ grid-template-columns:1fr; gap:28px; } .switch-visual{ min-height:340px; } .slides{ height:300px; } }
+
+  /* ---------- эксперты ---------- */
+  .experts{ position:relative; background:var(--surface-raised); border-radius:28px; padding:28px 64px; }
+  .experts-track{ display:flex; gap:18px; overflow-x:auto; scroll-snap-type:x mandatory; scrollbar-width:none; }
+  .experts-track::-webkit-scrollbar{ display:none; }
+  .expert{ flex:0 0 calc((100% - 72px)/5); min-width:160px; scroll-snap-align:start; margin:0; }
+  .expert-photo{ aspect-ratio:3/4; border-radius:14px; background:var(--surface); border:1px dashed var(--line);
+    display:flex; align-items:center; justify-content:center; text-align:center; font-size:12.5px; color:var(--text-low); padding:10px; }
+  .expert figcaption{ margin-top:10px; font-size:14px; color:var(--text-hi); font-weight:600; }
+  .expert figcaption span{ display:block; font-weight:400; font-size:12.5px; color:var(--text-low); }
+  .exp-nav{ position:absolute; top:50%; transform:translateY(-50%); width:40px; height:40px; border-radius:50%; border:1px solid var(--line);
+    background:var(--surface); color:var(--text-hi); cursor:pointer; display:flex; align-items:center; justify-content:center; }
+  .exp-nav svg{ width:18px; height:18px; }
+  .exp-prev{ left:14px; } .exp-next{ right:14px; }
+  @media (max-width:700px){ .experts{ padding:22px 16px; } .exp-nav{ display:none; } .expert{ flex-basis:62%; } }
+
+  /* ---------- все услуги: плитки с иллюстрациями (макет Насти «возможное оформление») ---------- */
+  .svc-grid{ display:grid; grid-template-columns:repeat(3,1fr); gap:16px; }
+  .svc-tile{
+    position:relative; display:flex; justify-content:space-between; gap:10px; min-height:150px;
+    padding:20px 18px 18px 22px; border-radius:18px; text-decoration:none;
+    background:var(--surface); border:1px solid var(--line); overflow:hidden;
+    transition:transform .2s ease, box-shadow .2s ease, border-color .2s ease;
+  }
+  .svc-tile:hover{ transform:translateY(-3px); box-shadow:var(--shadow); border-color:var(--text-hi); }
+  .svc-tile-copy{ display:flex; flex-direction:column; justify-content:space-between; gap:12px; min-width:0; }
+  .svc-tile h3{ font-family:'Inter',sans-serif; font-size:16.5px; font-weight:700; line-height:1.3; }
+  .svc-meta{ font-family:'JetBrains Mono',monospace; font-size:12.5px; color:var(--text-mid); border:1px solid var(--line); border-radius:999px; padding:4px 11px; align-self:flex-start; }
+  .svc-tile img{ width:44%; max-width:150px; height:110px; object-fit:contain; align-self:flex-end; flex-shrink:0; }
+  .svc-tile.is-key{ background:var(--form-bg); border-color:var(--form-bg); }
+  .svc-tile.is-key h3{ color:var(--form-ink); }
+  .svc-tile.is-key .svc-meta{ color:var(--form-ink); border-color:rgba(247,245,240,.3); }
+  .svc-tile.is-key img{ background:#F7F5F0; border-radius:14px; padding:6px; }
+  .svc-tile.is-warm{ background:color-mix(in srgb, var(--cta) 13%, var(--surface)); }
+  @media (max-width:900px){ .svc-grid{ grid-template-columns:repeat(2,1fr); } }
+  @media (max-width:560px){ .svc-grid{ grid-template-columns:1fr; } }
+
+  /* ---------- дополнительные услуги ---------- */
+  .extra-grid{ display:grid; grid-template-columns:repeat(3,1fr); gap:18px; }
+  .extra-card{ position:relative; display:flex; flex-direction:column; min-height:400px; padding:26px 24px; border-radius:28px;
+    text-decoration:none; overflow:hidden; border:1px solid var(--line); transition:transform .2s ease, box-shadow .2s ease; }
+  .extra-card:hover{ transform:translateY(-4px); box-shadow:var(--shadow); }
+  .extra-card h3{ font-size:22px; font-weight:700; line-height:1.25; max-width:12ch; }
+  .extra-card p{ margin:12px 0 0; font-size:14.5px; color:var(--text-mid); line-height:1.5; }
+  .extra-card img{ position:absolute; right:10px; bottom:0; height:72%; max-width:62%; object-fit:contain; object-position:bottom right; }
+  .extra-corner{ position:absolute; left:24px; bottom:24px; width:28px; height:28px; border-left:3px solid var(--text-hi); border-bottom:3px solid var(--text-hi); transform:rotate(-90deg); }
+  .extra-sout{ background:#F2E3CF; } .extra-opr{ background:var(--surface); } .extra-out{ background:var(--surface-raised); }
+  :root[data-theme="dark"] .extra-sout{ background:#3A3226; }
+  @media (prefers-color-scheme: dark){ :root:not([data-theme="light"]) .extra-sout{ background:#3A3226; } }
+  @media (max-width:900px){ .extra-grid{ grid-template-columns:1fr; } .extra-card{ min-height:320px; } }
+
+  .svc-cta{ margin-top:8px; padding:30px; border-radius:22px; background:var(--form-bg); color:var(--form-ink);
+    display:flex; align-items:center; justify-content:space-between; gap:20px; flex-wrap:wrap; }
+  .svc-cta h2{ color:var(--form-ink); font-size:clamp(22px,2.6vw,28px); }
+  .svc-cta p{ margin:8px 0 0; font-size:15px; max-width:52ch; color:rgba(247,245,240,.8); }
+
+  /* ---------- footer (по образцу 1-pa.ru, палитра МП) ---------- */
+  .site-foot{ background:var(--form-bg); color:var(--form-ink); padding-block:56px 0; margin-top:24px; }
+  .site-foot a{ color:inherit; text-decoration:none; }
+  .site-foot a:hover{ color:var(--cta); }
+  .foot-cols{ display:grid; grid-template-columns:1.1fr 2fr 0.9fr 1.3fr; gap:36px; }
+  .foot-logo{ display:inline-flex; align-items:center; gap:12px; }
+  .foot-logo img{ width:72px; height:auto; display:block; background:#fff; border-radius:10px; padding:6px; }
+  .foot-logo span{ font-family:'Unbounded',sans-serif; font-weight:700; font-size:14px; line-height:1.25; }
+  .foot-req{ margin:18px 0 16px; font-size:13px; line-height:1.7; color:rgba(247,245,240,0.72); font-family:'JetBrains Mono',monospace; }
+  .foot-badge{ display:inline-flex; align-items:center; justify-content:center; min-width:150px; height:52px; padding:0 14px; border-radius:10px;
+    border:1px dashed rgba(247,245,240,0.35); font-size:12px; color:rgba(247,245,240,0.6); }
+  .foot-h{ font-family:'Unbounded',sans-serif; font-weight:700; font-size:16px; margin:0 0 16px; color:var(--form-ink); }
+  .foot-list{ list-style:none; margin:0; padding:0; display:grid; gap:9px; font-size:14px; color:rgba(247,245,240,0.82); }
+  .foot-list-2{ grid-template-columns:1fr 1fr; column-gap:24px; }
+  .foot-contact{ display:flex; flex-direction:column; gap:10px; font-size:14px; color:rgba(247,245,240,0.82); }
+  .foot-phone{ font-family:'Unbounded',sans-serif; font-weight:700; font-size:19px; color:var(--form-ink); }
+  .foot-social{ display:flex; gap:10px; margin:2px 0 4px; }
+  .foot-social a{ width:40px; height:40px; border-radius:50%; background:rgba(247,245,240,0.12); display:flex; align-items:center; justify-content:center; }
+  .foot-social a:hover{ background:var(--cta); color:var(--cta-ink); }
+  .foot-social svg{ width:20px; height:20px; }
+  .foot-mail{ font-weight:600; font-size:16px; color:var(--form-ink); }
+  .foot-bottom{ margin-top:44px; padding-block:18px; border-top:1px solid rgba(247,245,240,0.16);
+    display:flex; gap:22px; flex-wrap:wrap; font-size:13px; color:rgba(247,245,240,0.6); }
+  .foot-bottom a{ text-decoration:underline; text-underline-offset:3px; }
+  @media (max-width:980px){ .foot-cols{ grid-template-columns:1fr 1fr; } }
+  @media (max-width:600px){ .foot-cols{ grid-template-columns:1fr; } .foot-list-2{ grid-template-columns:1fr 1fr; } }
+
+  /* ---------- страница услуги (макет Насти 02.12) ---------- */
+  .svc-detail-grid{ display:grid; grid-template-columns:1.05fr 1fr; gap:48px; align-items:center; }
+  .svc-detail-grid h1{ font-size:clamp(28px,3.6vw,44px); font-weight:800; line-height:1.12; margin:0 0 18px; }
+  .svc-detail-copy p{ margin:0 0 10px; font-size:15.5px; color:var(--text-mid); max-width:56ch; }
+  .svc-detail-copy ul{ margin:0 0 12px; padding-left:18px; font-size:15.5px; color:var(--text-mid); }
+  .svc-detail-copy li{ margin-bottom:4px; }
+  .svc-detail-copy .btn{ margin-top:12px; }
+  .svc-detail-art{ border-radius:22px; background:var(--surface); border:1px solid var(--line); box-shadow:var(--shadow);
+    min-height:340px; display:flex; align-items:center; justify-content:center; padding:28px; }
+  .svc-detail-art img{ max-width:88%; max-height:300px; object-fit:contain; }
+  @media (max-width:900px){ .svc-detail-grid{ grid-template-columns:1fr; gap:28px; } .svc-detail-art{ min-height:240px; } }
+
+  .prog-wrap{ background:var(--surface); border:1px solid var(--line); border-radius:22px; overflow:hidden; box-shadow:var(--shadow); }
+  .prog-table{ width:100%; border-collapse:collapse; font-size:14.5px; }
+  .prog-table th{ text-align:left; font-weight:700; font-size:13px; text-transform:uppercase; letter-spacing:.04em;
+    color:var(--accent-ink); background:var(--accent); padding:14px 18px; }
+  .prog-table td{ padding:13px 18px; border-top:1px solid var(--line); vertical-align:top; color:var(--text-mid); line-height:1.45; }
+  .prog-table tbody tr:nth-child(even) td{ background:color-mix(in srgb, var(--surface-raised) 45%, var(--surface)); }
+  .prog-table td.prog-hours{ white-space:nowrap; font-family:'JetBrains Mono',monospace; font-size:13.5px; color:var(--text-hi); font-weight:700; }
+  .prog-table td.prog-code{ white-space:nowrap; font-family:'JetBrains Mono',monospace; font-size:13.5px; color:var(--text-hi); font-weight:700; }
+  .prog-table td.prog-num{ width:48px; color:var(--text-low); font-family:'JetBrains Mono',monospace; font-size:13px; }
+  .prog-table tr.prog-group td{ background:var(--surface-raised) !important; color:var(--text-hi); font-weight:800; font-size:13.5px;
+    text-transform:uppercase; letter-spacing:.03em; padding-block:12px; }
+  .prog-table tr.prog-note td{ color:var(--text-hi); font-weight:600; font-style:italic; }
+  .prog-sub{ margin:44px 0 18px; font-size:clamp(20px,2.4vw,26px); font-weight:800; }
+  @media (max-width:700px){
+    .prog-table thead{ display:none; }
+    .prog-table, .prog-table tbody, .prog-table tr, .prog-table td{ display:block; width:100%; }
+    .prog-table tr{ border-top:1px solid var(--line); padding:12px 16px; }
+    .prog-table td{ border:none; padding:2px 0; }
+    .prog-table tr.prog-group{ padding:0; }
+    .prog-table tr.prog-group td{ padding:12px 16px; }
+    .prog-table td.prog-hours, .prog-table td.prog-code{ display:inline-block; width:auto; margin-right:14px; }
+    .prog-table td.prog-doc{ font-size:13.5px; color:var(--text-low); }
+    .prog-table td.prog-num{ display:inline-block; width:auto; margin-right:10px; }
+  }
+
+  .docs-card{ display:grid; grid-template-columns:1.15fr 1fr; gap:36px; align-items:center; background:var(--surface);
+    border:1px solid var(--line); border-radius:22px; padding:36px; box-shadow:var(--shadow); }
+  .docs-card h2{ font-size:clamp(22px,2.6vw,30px); font-weight:800; line-height:1.2; margin:0 0 16px; }
+  .docs-card p{ margin:0 0 12px; color:var(--text-mid); font-size:15px; }
+  .docs-card ul{ margin:0 0 14px; padding-left:20px; color:var(--text-mid); font-size:15px; }
+  .docs-card li{ margin-bottom:5px; }
+  .docs-card li::marker{ color:var(--cta); }
+  .docs-card .slider{ padding:0; }
+  .docs-card .slides{ height:340px; }
+  @media (max-width:900px){ .docs-card{ grid-template-columns:1fr; padding:24px 20px; } .docs-card .slides{ height:280px; } }
+
+  .delivery{ display:grid; grid-template-columns:1.1fr 1.4fr; gap:28px; align-items:center; background:var(--form-bg); color:var(--form-ink);
+    border-radius:22px; padding:30px 36px; }
+  .delivery h2{ font-size:clamp(20px,2.2vw,24px); font-weight:800; margin:0 0 10px; color:var(--form-ink); }
+  .delivery p{ margin:0; font-size:14.5px; opacity:.85; }
+  .delivery-ways{ display:grid; grid-template-columns:repeat(3,1fr); gap:14px; text-align:center; }
+  .delivery-way{ display:flex; flex-direction:column; gap:10px; align-items:center; }
+  .delivery-name{ font-family:'Unbounded',sans-serif; font-weight:800; font-size:17px; letter-spacing:.01em; white-space:nowrap; }
+  .delivery-way small{ font-size:12.5px; opacity:.75; border-top:1px solid rgba(247,245,240,.35); padding-top:8px; width:100%; }
+  @media (max-width:820px){ .delivery{ grid-template-columns:1fr; padding:24px 20px; } .delivery-name{ font-size:15px; } }
+
+  .rooms{ position:relative; }
+  .rooms-track{ display:flex; gap:16px; overflow-x:auto; scroll-snap-type:x mandatory; scrollbar-width:none; }
+  .rooms-track::-webkit-scrollbar{ display:none; }
+  .room{ flex:0 0 calc((100% - 32px)/3); min-width:240px; margin:0; scroll-snap-align:start; }
+  .room img{ width:100%; aspect-ratio:4/3; object-fit:cover; border-radius:16px; display:block; }
+  .room figcaption{ margin-top:8px; font-size:13.5px; color:var(--text-low); }
+  .rooms .exp-prev{ left:-18px; } .rooms .exp-next{ right:-18px; }
+  .rooms .exp-nav{ top:42%; }
+  @media (max-width:700px){ .room{ flex-basis:78%; } .rooms .exp-nav{ display:none; } }
+</style>
+</head>
+<body>
+
+<div class="contactbar">
+  <div class="wrap contactbar-inner">
+    <div class="contactbar-links">
+      <a href="tel:+7XXXXXXXXXX">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+        +7 (XXX) XXX-XX-XX
+      </a>
+      <a href="mailto:info@mosprof.ru">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16v16H4z"/><path d="m22 6-10 7L2 6"/></svg>
+        info@mosprof.ru
+      </a>
+      <a href="https://t.me/mosprof" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m22 2-7 20-4-9-9-4Z"/><path d="M22 2 11 13"/></svg>
+        @mosprof
+      </a>
+    </div>
+    <span class="contactbar-hours">Пн–Пт, 9:00–18:00</span>
+  </div>
+</div>
+
+<header class="topbar">
+  <div class="wrap topbar-inner">
+    <a href="index.html#top" class="brand">
+      <span class="mark"><img src="assets/logo-icon.png" alt="Московский профессионал"></span>
+      <span class="brand-word">Московский профессионал<small>Обучение · Аттестация · Консалтинг</small></span>
+    </a>
+    <nav class="topbar-nav">
+      <a href="index.html#trust">О компании</a>
+      <a href="services.html">Услуги</a>
+    </nav>
+    <div class="topbar-right">
+      <span class="phone">+7 (XXX) XXX-XX-XX</span>
+      <a href="#svc-form" class="btn btn-solid">Оставить заявку</a>
+    </div>
+  </div>
+</header>
+
+<main>
+  <section class="svc-hero">
+    <div class="wrap">
+      <a href="services.html#all" class="back-link">← Все услуги</a>
+      <div class="svc-detail-grid">
+        <div class="svc-detail-copy">
+          <p class="eyebrow">Учебный центр</p>
+          <h1>Охрана труда, высота и ОЗП</h1>
+          <p>Официальный учебный центр с лицензией и аккредитацией Минтруда по охране труда.</p>
+          <p>Обучаем так, как удобно вашему бизнесу:</p>
+          <ul>
+            <li><b>Дистанционно</b> на нашей платформе — без отрыва от производства.</li>
+            <li><b>С выездом преподавателя</b> на ваш объект или склад.</li>
+          </ul>
+          <p>Выдаём легитимные удостоверения и документы, которые проходят любые проверки.</p>
+          <a href="#svc-form" class="btn btn-solid">Оставить заявку <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+        </div>
+        <div class="svc-detail-art"><img src="assets/img/services/ohrana-truda.webp" alt="" loading="eager"></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="programs" style="padding-top:24px;">
+    <div class="wrap">
+      <div class="section-head"><h2>Программы обучения</h2></div>
+      <div class="prog-wrap"><table class="prog-table"><thead><tr><th>Наименование программы</th><th>Объём часов</th><th>Итоговый документ</th></tr></thead><tbody>
+<tr class="prog-group"><td colspan="3">Охрана труда</td></tr>
+<tr><td class="prog-name">Оказание первой помощи пострадавшим</td><td class="prog-hours">8 ч.</td><td class="prog-doc">Протокол проверки знаний</td></tr>
+<tr><td class="prog-name">Использование (применение) средств индивидуальной защиты</td><td class="prog-hours">8 ч.</td><td class="prog-doc">Протокол проверки знаний</td></tr>
+<tr><td class="prog-name">Общие вопросы охраны труда и функционирования системы управления охраной труда</td><td class="prog-hours">16 ч.</td><td class="prog-doc">Протокол проверки знаний</td></tr>
+<tr><td class="prog-name">Безопасные методы и приемы выполнения работ при воздействии вредных и (или) опасных производственных факторов, источников опасности, идентифицированных в рамках специальной оценки условий труда и оценки профессиональных рисков</td><td class="prog-hours">16 ч.</td><td class="prog-doc">Протокол проверки знаний</td></tr>
+<tr><td class="prog-name">Безопасные методы и приемы выполнения земляных работ</td><td class="prog-hours">8 ч.</td><td class="prog-doc">Протокол проверки знаний</td></tr>
+<tr><td class="prog-name">Безопасные методы и приемы выполнения ремонтных, монтажных и демонтажных работ зданий и сооружений</td><td class="prog-hours">8 ч.</td><td class="prog-doc">Протокол проверки знаний</td></tr>
+<tr><td class="prog-name">Безопасные методы и приемы выполнения работ при размещении, монтаже, техническом обслуживании и ремонте технологического оборудования (включая технологическое оборудование)</td><td class="prog-hours">8 ч.</td><td class="prog-doc">Протокол проверки знаний</td></tr>
+<tr><td class="prog-name">Безопасные методы и приемы выполнения работ на высоте</td><td class="prog-hours">8 ч.</td><td class="prog-doc">Протокол проверки знаний</td></tr>
+<tr><td class="prog-name">Безопасные методы и приемы выполнения пожароопасных работ</td><td class="prog-hours">8 ч.</td><td class="prog-doc">Протокол проверки знаний</td></tr>
+<tr><td class="prog-name">Безопасные методы и приемы выполнения работ в ограниченных и замкнутых пространствах (ОЗП)</td><td class="prog-hours">8 ч.</td><td class="prog-doc">Протокол проверки знаний</td></tr>
+<tr><td class="prog-name">Безопасные методы и приемы выполнения строительных работ, в том числе: -окрасочные работы, электросварочные и газосварочные работы</td><td class="prog-hours">8 ч.</td><td class="prog-doc">Протокол проверки знаний</td></tr>
+<tr><td class="prog-name">Безопасные методы и приемы выполнения работ, связанных с опасностью воздействия сильнодействующих и ядовитых веществ</td><td class="prog-hours">8 ч.</td><td class="prog-doc">Протокол проверки знаний</td></tr>
+<tr><td class="prog-name">Безопасные методы и приемы выполнения газоопасных работ</td><td class="prog-hours">8 ч.</td><td class="prog-doc">Протокол проверки знаний</td></tr>
+<tr class="prog-note"><td colspan="3">И другие программы «В»</td></tr>
+<tr class="prog-group"><td colspan="3">Работы на высоте</td></tr>
+<tr><td class="prog-name">Работы на высоте 1 группа</td><td class="prog-hours">40 ч</td><td class="prog-doc">Протокол, удостоверение</td></tr>
+<tr><td class="prog-name">Работы на высоте 2 группа</td><td class="prog-hours">40 ч</td><td class="prog-doc">Протокол, удостоверение</td></tr>
+<tr><td class="prog-name">Работы на высоте 3 группа</td><td class="prog-hours">40 ч</td><td class="prog-doc">Протокол, удостоверение</td></tr>
+<tr><td class="prog-name">Работы на высоте с средствами подмащивания</td><td class="prog-hours">40 ч</td><td class="prog-doc">Протокол, удостоверение</td></tr>
+<tr class="prog-group"><td colspan="3">Программа профессиональной переподготовки</td></tr>
+<tr><td class="prog-name">Специалист по техносферной безопасности</td><td class="prog-hours">256-512 ч</td><td class="prog-doc">Диплом, приложение</td></tr>
+</tbody></table></div>
+    </div>
+  </section>
+
+  <section style="padding-top:8px;">
+    <div class="wrap">
+      <div class="docs-card">
+        <div>
+          <!-- TODO(Настя): уточнить формулировку про ФРДО -->
+          <h2>Сведения о прохождении обучения и проверки знаний вносятся в реестр обученных лиц Минтруда России или ФРДО</h2>
+          <p>В зависимости от выбранной программы после обучения вы получите один из следующих документов:</p>
+          <ul>
+            <li>удостоверение о повышении квалификации;</li>
+            <li>диплом о профессиональной переподготовке;</li>
+            <li>протокол проверки знания требований охраны труда.</li>
+          </ul>
+          <p>Процедура официального оформления документации занимает 3–5 дней. Поэтому выдача необходимых документов за 1 день может быть лишь их фальсификацией.</p>
+          <p>По окончании курсов по охране труда слушатели получают комплект нормативно-правовых справочных сведений.</p>
+        </div>
+        <div class="slider"><div class="slides"><figure class="slide is-active"><img src="assets/img/docs/udostoverenie.webp" alt="Удостоверение о повышении квалификации" loading="lazy"><figcaption>Удостоверение о повышении квалификации</figcaption></figure><figure class="slide"><img src="assets/img/docs/diplom.webp" alt="Диплом о профессиональной переподготовке" loading="lazy"><figcaption>Диплом о профессиональной переподготовке</figcaption></figure><figure class="slide"><img src="assets/img/docs/svidetelstvo.webp" alt="Свидетельство о профессии рабочего" loading="lazy"><figcaption>Свидетельство о профессии рабочего</figcaption></figure><figure class="slide"><img src="assets/img/docs/protokol.webp" alt="Протокол проверки знаний" loading="lazy"><figcaption>Протокол проверки знаний</figcaption></figure><figure class="slide"><img src="assets/img/docs/udostoverenie-razvorot.webp" alt="Удостоверения" loading="lazy"><figcaption>Удостоверения</figcaption></figure><figure class="slide"><img src="assets/img/docs/diplom-oblozhka.webp" alt="Диплом о профессиональной переподготовке" loading="lazy"><figcaption>Диплом о профессиональной переподготовке</figcaption></figure><figure class="slide"><img src="assets/img/docs/svidetelstvo-oblozhka.webp" alt="Свидетельство о профессии рабочего" loading="lazy"><figcaption>Свидетельство о профессии рабочего</figcaption></figure></div><div class="dots"><button class="dot" aria-label="Фото 1" aria-current="true"></button><button class="dot" aria-label="Фото 2"></button><button class="dot" aria-label="Фото 3"></button><button class="dot" aria-label="Фото 4"></button><button class="dot" aria-label="Фото 5"></button><button class="dot" aria-label="Фото 6"></button><button class="dot" aria-label="Фото 7"></button></div></div>
+      </div>
+    </div>
+  </section>
+
+  <section style="padding-top:8px;">
+    <div class="wrap">
+      <div class="delivery">
+        <div>
+          <h2>Доставка с отслеживанием</h2>
+          <p>Получайте документы и оборудование удобным способом. Оформим заказ самостоятельно. Просто будьте на связи — обязательно заберите заказ!</p>
+        </div>
+        <div class="delivery-ways">
+          <div class="delivery-way"><span class="delivery-name">Почта России</span><small>За наш счёт</small></div>
+          <div class="delivery-way"><span class="delivery-name">Dostavista</span><small>&nbsp;</small></div>
+          <div class="delivery-way"><span class="delivery-name">СДЭК</span><small>Оплачивается клиентом</small></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section style="padding-top:8px;">
+    <div class="wrap">
+      <div class="section-head"><h2>Наши аудитории</h2></div>
+      <div class="rooms">
+        <button class="exp-nav exp-prev" aria-label="Назад"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg></button>
+        <div class="rooms-track" id="roomsTrack"><figure class="room"><img src="assets/img/photos/class-1.webp" alt="Учебная аудитория" loading="lazy"><figcaption>Учебная аудитория</figcaption></figure><figure class="room"><img src="assets/img/photos/class-2.webp" alt="Учебная аудитория" loading="lazy"><figcaption>Учебная аудитория</figcaption></figure><figure class="room"><img src="assets/img/photos/class-3.webp" alt="Аудитория с проектором" loading="lazy"><figcaption>Аудитория с проектором</figcaption></figure><figure class="room"><img src="assets/img/photos/door.webp" alt="Учебные аудитории, 2 этаж" loading="lazy"><figcaption>Учебные аудитории, 2 этаж</figcaption></figure><figure class="room"><img src="assets/img/photos/projector.webp" alt="Проектор в аудитории" loading="lazy"><figcaption>Проектор в аудитории</figcaption></figure></div>
+        <button class="exp-nav exp-next" aria-label="Вперёд"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg></button>
+      </div>
+    </div>
+  </section>
+
+  <section id="svc-form" style="padding-top:24px;">
+    <div class="wrap">
+      <div class="svc-cta">
+        <div><h2>Отдайте задачу нам</h2><p>Не нашли нужную услугу? Опишите задачу — перезвоним в ближайшее время и подберём решение.</p></div>
+        <a href="index.html#form" class="btn btn-solid">Оставить заявку <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site-foot">
+  <div class="wrap">
+    <div class="foot-cols">
+      <div>
+        <a href="index.html#top" class="foot-logo"><img src="assets/logo-icon.png" alt=""><span>Московский<br>профессионал</span></a>
+        <p class="foot-req">ОГРН 1257700388835<br>ИНН 9702077586<br>КПП 770201001</p>
+        <!-- TODO(Настя): бейдж рейтинга Яндекса -->
+        <span class="foot-badge">Рейтинг в Яндексе</span>
+      </div>
+      <div>
+        <h3 class="foot-h">Учебный центр</h3>
+        <ul class="foot-list foot-list-2">
+          <li><a href="uslugi-ohrana-truda.html">Охрана труда</a></li>
+          <li><a href="services.html">Строительство</a></li>
+          <li><a href="uslugi-pozharnaya.html">Пожарная безопасность</a></li>
+          <li><a href="services.html">Проектирование</a></li>
+          <li><a href="uslugi-promyshlennaya.html">Промышленная безопасность</a></li>
+          <li><a href="services.html">Лифтовая отрасль</a></li>
+          <li><a href="uslugi-elektrobezopasnost.html">Электробезопасность</a></li>
+          <li><a href="services.html">СОУТ</a></li>
+          <li><a href="uslugi-go-chs.html">ГО и ЧС</a></li>
+          <li><a href="services.html">Аутсорсинг по охране труда</a></li>
+          <li><a href="uslugi-transportnaya.html">Транспортная безопасность</a></li>
+          <li><a href="uslugi-rabochie-professii.html">Рабочие профессии</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3 class="foot-h">Полезное</h3>
+        <ul class="foot-list">
+          <li><a href="#">Команда</a></li>
+          <li><a href="#">Лицензии</a></li>
+          <li><a href="index.html#trust">О компании</a></li>
+          <li><a href="index.html#form">Контакты</a></li>
+        </ul>
+      </div>
+      <div class="foot-contact">
+        <a href="tel:+7XXXXXXXXXX" class="foot-phone">+7 (XXX) XXX-XX-XX</a>
+        <!-- TODO(Настя): ссылки на соцсети -->
+        <div class="foot-social">
+          <a href="#" aria-label="MAX"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.4 8.4 0 0 1-9 8.4 8.6 8.6 0 0 1-4-.9L3 20l1.1-4.2A8.4 8.4 0 1 1 21 11.5z"/></svg></a>
+          <a href="https://t.me/mosprof" aria-label="Telegram" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m22 2-7 20-4-9-9-4Z"/><path d="M22 2 11 13"/></svg></a>
+        </div>
+        <a href="mailto:info@mosprof.ru" class="foot-mail">info@mosprof.ru</a>
+        <span>107031, г. Москва, ул. Кузнецкий Мост, д. 21/5, помещ. 1</span>
+        <span>ПН–ПТ с 9 до 18<br>СБ–ВС выходные</span>
+      </div>
+    </div>
+    <div class="foot-bottom">
+      <span>© 2026 Московский профессионал</span>
+      <a href="#">Политика конфиденциальности</a>
+      <a href="#">Согласие на обработку персональных данных</a>
+      <a href="#">Карта сайта</a>
+    </div>
+  </div>
+</footer>
+
+<script>
+  // Фото документов: листаются сами, точки переключают вручную.
+  (function(){
+    var slides = [].slice.call(document.querySelectorAll('.docs-card .slide'));
+    var dots = [].slice.call(document.querySelectorAll('.docs-card .dot'));
+    var cur = 0, timer;
+    function show(n){
+      cur = (n + slides.length) % slides.length;
+      slides.forEach(function(s, i){ s.classList.toggle('is-active', i === cur); });
+      dots.forEach(function(d, i){ d.setAttribute('aria-current', i === cur ? 'true' : 'false'); });
+    }
+    function auto(){
+      clearInterval(timer);
+      if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+      timer = setInterval(function(){ show(cur + 1); }, 3500);
+    }
+    dots.forEach(function(d, i){ d.addEventListener('click', function(){ show(i); auto(); }); });
+    auto();
+  })();
+  // Фото аудиторий: стрелки прокручивают на одну карточку.
+  (function(){
+    var track = document.getElementById('roomsTrack');
+    if (!track) return;
+    function step(dir){ var card = track.querySelector('.room'); track.scrollBy({ left: dir * (card.offsetWidth + 16), behavior: 'smooth' }); }
+    document.querySelector('.rooms .exp-prev').addEventListener('click', function(){ step(-1); });
+    document.querySelector('.rooms .exp-next').addEventListener('click', function(){ step(1); });
+  })();
+</script>
+
+</body>
+</html>
