@@ -117,8 +117,7 @@
   /* ---------- top bar ---------- */
   .topbar{
     position:sticky; top:0; z-index:40;
-    background:color-mix(in srgb, var(--bg) 86%, transparent);
-    backdrop-filter:blur(10px);
+    background:var(--bg);
     border-bottom:1px solid var(--line);
   }
   .topbar-inner{ display:flex; align-items:center; justify-content:space-between; gap:16px; padding-block:14px; }
@@ -219,6 +218,7 @@
   .expert{ flex:0 0 calc((100% - 72px)/5); min-width:160px; scroll-snap-align:start; margin:0; }
   .expert-photo{ aspect-ratio:3/4; border-radius:14px; background:var(--surface); border:1px dashed var(--line);
     display:flex; align-items:center; justify-content:center; text-align:center; font-size:12.5px; color:var(--text-low); padding:10px; }
+  img.expert-photo{ display:block; width:100%; height:auto; object-fit:cover; border:none; padding:0; }
   .expert figcaption{ margin-top:10px; font-size:14px; color:var(--text-hi); font-weight:600; }
   .expert figcaption span{ display:block; font-weight:400; font-size:12.5px; color:var(--text-low); }
   .exp-nav{ position:absolute; top:50%; transform:translateY(-50%); width:40px; height:40px; border-radius:50%; border:1px solid var(--line);
@@ -368,17 +368,17 @@
 <div class="contactbar">
   <div class="wrap contactbar-inner">
     <div class="contactbar-links">
-      <a href="tel:+7XXXXXXXXXX">
+      <a href="tel:+74959904115">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
-        +7 (XXX) XXX-XX-XX
+        +7 (495) 990-41-15
       </a>
-      <a href="mailto:info@mosprof.ru">
+      <a href="mailto:info@mosprofessional.ru">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16v16H4z"/><path d="m22 6-10 7L2 6"/></svg>
-        info@mosprof.ru
+        info@mosprofessional.ru
       </a>
-      <a href="https://t.me/mosprof" target="_blank" rel="noopener">
+      <a href="https://t.me/mosprofessional" target="_blank" rel="noopener">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m22 2-7 20-4-9-9-4Z"/><path d="M22 2 11 13"/></svg>
-        @mosprof
+        @mosprofessional
       </a>
     </div>
     <span class="contactbar-hours">Пн–Пт, 9:00–18:00</span>
@@ -396,7 +396,7 @@
       <a href="services.html">Услуги</a>
     </nav>
     <div class="topbar-right">
-      <span class="phone">+7 (XXX) XXX-XX-XX</span>
+      <span class="phone">+7 (495) 990-41-15</span>
       <a href="#svc-form" class="btn btn-solid">Оставить заявку</a>
     </div>
   </div>
@@ -531,13 +531,12 @@
         </ul>
       </div>
       <div class="foot-contact">
-        <a href="tel:+7XXXXXXXXXX" class="foot-phone">+7 (XXX) XXX-XX-XX</a>
-        <!-- TODO(Настя): ссылки на соцсети -->
+        <a href="tel:+74959904115" class="foot-phone">+7 (495) 990-41-15</a>
         <div class="foot-social">
-          <a href="#" aria-label="MAX"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.4 8.4 0 0 1-9 8.4 8.6 8.6 0 0 1-4-.9L3 20l1.1-4.2A8.4 8.4 0 1 1 21 11.5z"/></svg></a>
-          <a href="https://t.me/mosprof" aria-label="Telegram" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m22 2-7 20-4-9-9-4Z"/><path d="M22 2 11 13"/></svg></a>
+          <a href="https://max.ru/join/WAljaWoYgO70tEEm8bLAqdC0KKnOCbPvuSlFCVISW74" aria-label="MAX" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.4 8.4 0 0 1-9 8.4 8.6 8.6 0 0 1-4-.9L3 20l1.1-4.2A8.4 8.4 0 1 1 21 11.5z"/></svg></a>
+          <a href="https://t.me/mosprofessional" aria-label="Telegram" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m22 2-7 20-4-9-9-4Z"/><path d="M22 2 11 13"/></svg></a>
         </div>
-        <a href="mailto:info@mosprof.ru" class="foot-mail">info@mosprof.ru</a>
+        <a href="mailto:info@mosprofessional.ru" class="foot-mail">info@mosprofessional.ru</a>
         <span>107031, г. Москва, ул. Кузнецкий Мост, д. 21/5, помещ. 1</span>
         <span>ПН–ПТ с 9 до 18<br>СБ–ВС выходные</span>
       </div>
