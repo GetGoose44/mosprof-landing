@@ -99,6 +99,8 @@ CSS = """
   .delivery-name{ font-family:'Unbounded',sans-serif; font-weight:800; font-size:17px; letter-spacing:.01em; white-space:nowrap; }
   .delivery-way small{ font-size:12.5px; opacity:.75; border-top:1px solid rgba(247,245,240,.35); padding-top:8px; width:100%; }
   @media (max-width:820px){ .delivery{ grid-template-columns:1fr; padding:24px 20px; } .delivery-name{ font-size:15px; } }
+  .delivery > *{ min-width:0; }
+  @media (max-width:560px){ .delivery-ways{ grid-template-columns:1fr; gap:16px; } .delivery-name{ white-space:normal; } }
 
   .rooms{ position:relative; }
   .rooms-track{ display:flex; gap:16px; overflow-x:auto; scroll-snap-type:x mandatory; scrollbar-width:none; }

@@ -293,6 +293,28 @@
   .foot-bottom a{ text-decoration:underline; text-underline-offset:3px; }
   @media (max-width:980px){ .foot-cols{ grid-template-columns:1fr 1fr; } }
   @media (max-width:600px){ .foot-cols{ grid-template-columns:1fr; } .foot-list-2{ grid-template-columns:1fr 1fr; } }
+
+  /* ---------- адаптив (11.12): ничего не вылезает за экран на телефонах, в т.ч. с увеличенным шрифтом ---------- */
+  html{ -webkit-text-size-adjust:100%; text-size-adjust:100%; }
+  body{ overflow-x:clip; }
+  h1, h2, h3{ overflow-wrap:break-word; hyphens:auto; }
+  img, svg, video{ max-width:100%; }
+  @media (max-width:760px){
+    .contactbar-links{ flex-wrap:nowrap; gap:16px; }
+    .contactbar a{ white-space:nowrap; }
+  }
+  .foot-cols > *{ min-width:0; }
+  .foot-contact a, .foot-req{ overflow-wrap:anywhere; }
+  @media (max-width:480px){
+    .contactbar-links{ gap:18px; }
+    .contactbar-links a:not([href^="tel:"]){ font-size:0; gap:0; }
+    .contactbar-links a:not([href^="tel:"]) svg{ width:16px; height:16px; }
+  }
+  @media (max-width:420px){
+    .foot-list-2{ grid-template-columns:1fr; }
+    .hero-ctas .btn{ width:100%; justify-content:space-between; white-space:normal; }
+    .slide figcaption{ white-space:normal; text-align:center; max-width:92%; }
+  }
 </style>
 </head>
 <body>
